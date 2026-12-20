@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="description" content="PixelElectro: design, content, marketing and web solutions under one roof.">
+<title>PixelElectro studio edition</title>
+<meta name="claude:search" content="Second design of the PixelElectro agency website: blue brand hero, expanding showcase, case cards, sideways process scroll, image mosaic, draggable letters, English and Arabic.">
+<style>
+:root{--c1:#0a86c2;--c2:#474b9f;--c3:#3cc8ff;--c1r:10,134,194;--c2r:71,75,159;--c3r:60,200,255;--paper:#f3f5f9;--ink:#070b1c;--ink2:#0e1430;--blue:#0a6fc0;--indigo:var(--c2);--cyan:var(--c3);--mute:#525c76;--mute-d:#9aa4c0;--line:#d5dbe7;--line-d:#232b4c;--grad:linear-gradient(135deg,var(--c1),var(--c2));--pad:max(20px,5vw);color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:auto}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] body{font-family:Alexandria,Archivo,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+h1,h2,h3{font-weight:800;font-stretch:115%;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+html[lang=ar] :is(h1,h2,h3){letter-spacing:0;line-height:1.35}
+h2{font-size:clamp(2rem,4.8vw,4.2rem)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;border:1px solid currentColor;font-weight:700;background:none;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}.btn.w{background:#fff;color:var(--ink);border-color:#fff}.btn.d{background:var(--ink);color:#fff;border-color:var(--ink)}
+nav{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;translate:-50%;width:max-content;max-width:calc(100% - 24px);display:flex;gap:24px;align-items:center;padding:7px 8px 7px 22px;background:rgba(7,11,28,.92);color:#fff;border-radius:99px}
+nav .logo{width:76px;height:32px;background:url(img/logo.png) center/contain no-repeat}
+nav a.l{font-size:14px;font-weight:600;white-space:nowrap}nav a.l:hover{color:var(--cyan)}nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media(max-width:900px){nav a.l{display:none}}
+.hero{background:var(--grad);color:#fff;padding:112px var(--pad) 34px;text-align:center}
+.hero h1{font-size:clamp(2.3rem,min(6vw,9.6vh),6rem);max-width:19ch;margin:0 auto}
+.hero h1 span{display:inline-block;overflow:hidden;vertical-align:top;padding-block:.04em}.hero h1 b{display:inline-block;font-weight:inherit;animation:up .9s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes up{from{transform:translateY(110%)}}
+.hero p{max-width:66ch;margin:2vh auto 0;color:#e2ecff}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px;align-items:center}
+.tag{margin-top:1.6vh;font-weight:800;font-style:italic}html[lang=ar] .tag{font-style:normal}
+.stats{display:flex;justify-content:center;gap:clamp(24px,7vw,110px);margin-top:3.4vh;padding-top:2vh;border-top:1px solid #ffffff40}
+.stats b{display:block;font-size:clamp(2.4rem,5vw,4.4rem);font-weight:900;line-height:1;font-family:Archivo,sans-serif}.stats span{font-size:13px;color:#dbe6ff}
+.grow{height:230vh;position:relative;background:linear-gradient(var(--c2) 0,#070b1c 45%)}
+.grow .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.frame{width:100%;height:100%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:12px;padding:90px 14px 14px;transform-origin:50% 50%}
+.frame i{border-radius:14px;background:center/cover;min-height:0}
+@media(max-width:700px){.frame{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)}}
+section.s{padding:clamp(80px,11vw,150px) var(--pad);position:relative}
+.dark{background:var(--ink);color:#eef2fb}
+.lead{max-width:58ch;color:var(--mute);margin-top:18px}.dark .lead{color:var(--mute-d)}
+.big{font-size:clamp(1.5rem,3.4vw,3rem);font-weight:700;line-height:1.35;max-width:30ch;margin-top:30px}
+html[lang=ar] .big{line-height:1.8}
+.big span{opacity:.14;transition:opacity .3s}.big span.lit{opacity:1}
+.vm{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:60px}
+.vm div{background:#fff;border-radius:18px;padding:30px}.vm b{color:var(--blue);display:block;margin-bottom:6px}
+.exp{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
+.exp article{grid-column:span 2;background:var(--ink2);border-radius:20px;padding:30px;position:relative;overflow:hidden;min-height:340px;transition:transform .35s}
+.exp article:nth-child(n+4){grid-column:span 3}
+.exp article:hover{transform:translateY(-8px)}
+.exp article::before{content:"";position:absolute;inset:0;background:radial-gradient(360px at var(--mx,50%) var(--my,0%),rgba(var(--c3r),.2),transparent 70%);pointer-events:none}
+.exp h3{font-size:1.6rem;margin-bottom:10px}.exp p{color:var(--mute-d);font-size:15px}
+.exp ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.exp li{border:1px solid var(--line-d);border-radius:99px;padding:3px 13px;font-size:13px}
+@media(max-width:900px){.exp article,.exp article:nth-child(n+4){grid-column:1/-1;min-height:0}}
+@property --o{syntax:"<number>";inherits:true;initial-value:0}
+@property --h{syntax:"<number>";inherits:true;initial-value:0}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:84px 36px;margin-top:70px;padding-top:30px}
+.fold{display:block;position:relative;background:none;border:0;padding:0;text-align:start;cursor:pointer;min-width:0;--o:0;transition:--h .5s cubic-bezier(.2,.8,.2,1)}
+.fold:hover,.fold:focus-visible{--h:.16}
+.fd{display:block;position:relative;aspect-ratio:1.28;filter:drop-shadow(0 26px 40px rgba(40,50,160,.32))}
+.fb{position:absolute;inset:0;width:100%;height:100%}
+.cd{position:absolute;left:calc(50% - 16%);width:32%;top:20%;height:58%;border-radius:14px;background:#fff center/cover;box-shadow:0 10px 26px rgba(8,16,60,.35);border:3px solid #fff;
+  transform:translate(calc(var(--x)*(var(--o) + var(--h))),calc(26% - 52%*(var(--o) + var(--h)))) rotate(calc(var(--r)*(var(--o) + var(--h))));transform-origin:50% 100%;will-change:transform}
+.ff{z-index:10;position:absolute;left:0;right:0;bottom:0;height:52%;border-radius:26px;padding:7% 7% 0;color:#fff;background:linear-gradient(165deg,rgba(255,255,255,.42),rgba(255,255,255,.2));border:1.5px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.ff b{display:block;font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:800;font-stretch:108%;line-height:1.15}.ff span{display:block;opacity:.86;margin-top:6px;font-size:1rem}
+.ff u{position:absolute;left:50%;bottom:-23px;width:46px;height:46px;margin-left:-23px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;background:linear-gradient(160deg,var(--c3),var(--c2));border:2px solid rgba(255,255,255,.85);transition:transform .4s}
+.fold:hover .ff u{transform:translateY(-4px) scale(1.1)}.ff u svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fold .live{position:absolute;z-index:11;top:4%;inset-inline-end:5%;padding:6px 12px;border-radius:99px;font-size:.78rem;font-weight:800;letter-spacing:.04em;color:#04142a;background:var(--c3)}
+.fold small{display:block;margin-top:40px;color:var(--blue);font-weight:700}.fold em{display:block;font-style:normal;color:var(--mute);margin-top:2px}
+@media(max-width:800px){.cases{grid-template-columns:1fr;gap:70px}}
+@media(prefers-reduced-motion:reduce){.fold{--o:1}}
+dialog.viewer{position:fixed;inset:0;margin:auto;width:max-content;height:max-content;background:transparent;border:0;padding:0;max-width:94vw;max-height:96vh;overflow:visible}
+dialog.viewer[open]{animation:vpop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes vpop{from{opacity:0;transform:translateY(18px) scale(.94)}}
+.vcard{width:min(640px,92vw);background:#12233a;border:2px solid var(--c3);border-radius:22px;padding:18px;box-shadow:0 0 0 1px rgba(var(--c3r),.2),0 0 60px rgba(var(--c3r),.22),0 40px 100px rgba(0,0,0,.65)}
+#vimg{display:block;width:100%;max-height:68vh;object-fit:contain;border-radius:10px;background:#0b1626;touch-action:pan-y}
+.vbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.vbar button{border:1.5px solid var(--c3);background:transparent;color:#fff;border-radius:99px;padding:10px 22px;font:700 1rem Archivo,Alexandria,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.vbar button:hover:not(:disabled){background:var(--c3);color:#06142a}.vbar button:disabled{opacity:.35;cursor:default}
+.vbar span{color:#e8f1ff;font-weight:600;padding:0 6px;text-align:center}
+.vlinks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}.vlinks:empty{display:none}
+.vlinks a{color:#06142a;background:var(--c3);text-decoration:none;font-weight:800;border-radius:99px;padding:10px 20px}.vlinks a:hover{background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chips button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.empty{grid-column:1/-1;color:var(--mute);padding:30px 0}
+.hs{position:relative;background:var(--grad);color:#fff}
+.hs .pin{position:sticky;top:0;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:44px;padding:90px 0 40px}
+.hs h2{padding-inline:var(--pad)}
+.track{display:flex;gap:18px;padding-inline:var(--pad);width:max-content;will-change:transform}
+.track div{width:min(380px,76vw);min-height:320px;background:#fff;color:var(--ink);border-radius:22px;padding:30px;display:flex;flex-direction:column}
+.track b{font-family:Archivo,sans-serif;font-size:6rem;line-height:1;color:var(--blue);direction:ltr;align-self:flex-start}
+.track h3{margin-top:auto;font-size:1.6rem}.track p{color:var(--mute);margin-top:8px}
+.why{margin-top:50px;border-top:1px solid var(--line-d)}
+.why div{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--line-d);transition:padding .35s,color .35s}
+.why div:hover{padding-inline:22px;color:var(--cyan)}.why h3{font-size:clamp(1.3rem,3vw,2.4rem)}.why p{color:var(--mute-d);align-self:center}
+@media(max-width:700px){.why div{grid-template-columns:1fr;gap:6px}}
+@keyframes run{to{transform:translateX(-50%)}}
+.two{display:grid;grid-template-columns:1fr 1.3fr;gap:50px}@media(max-width:860px){.two{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;padding:22px 0;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";color:var(--blue);font-size:1.5rem;line-height:1}details[open] summary::after{content:"−"}details p{padding-bottom:22px;color:var(--mute)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-weight:600;font-size:13px}
+input,textarea{display:block;width:100%;margin-top:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px}
+.wide{grid-column:1/-1}fieldset{border:0;min-width:0}legend{font-weight:600;font-size:13px;margin-bottom:8px}fieldset .chips{margin:0}
+#out{display:none;justify-content:flex-start}#out textarea{height:200px}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+.cta{background:var(--grad);color:#fff;text-align:center}.cta h2{max-width:18ch;margin:0 auto}.cta .lead{margin-inline:auto;color:#e2ecff}
+footer{background:var(--ink);color:var(--mute-d);padding:70px var(--pad) 30px}
+.cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.cols b{color:#fff}.cols ul{list-style:none}
+.copy{text-align:center;font-size:13px}
+dialog{width:min(1000px,94vw);max-height:88vh;margin:auto;background:var(--ink2);color:#fff;border:0;border-radius:16px;padding:20px}
+dialog::backdrop{background:rgba(3,5,14,.85)}dialog header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+dialog .g{columns:3 240px;column-gap:10px}dialog img{width:100%;display:block;margin-bottom:10px;border-radius:8px}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Archivo;font-style:italic;src:url(fonts/archivo-latin-wdth-italic.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Alexandria;src:url(fonts/alexandria-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F;font-display:swap}
+@font-face{font-family:Alexandria;src:url(fonts/alexandria-latin-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2010-2027;font-display:swap}
+#prog{position:fixed;z-index:40;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c3),var(--c2));transform-origin:0 50%;transform:scaleX(0)}
+.rv{opacity:0;transform:translateY(46px)}.rv.in{opacity:1;transform:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.mosaic{padding:70px 0;overflow:hidden;direction:ltr;background:var(--ink)}
+.mosaic div{display:flex;gap:14px;width:max-content;margin-bottom:14px;will-change:transform}
+.mosaic i{width:clamp(130px,17vw,250px);aspect-ratio:1;border-radius:6px;background:center/cover;transition:transform .35s}
+.mosaic i:hover{transform:scale(1.07)}
+.letters{position:relative;display:flex;justify-content:center;gap:.5vw;direction:ltr;margin:56px 0 12px;user-select:none}
+.letters span{display:block;flex:1;max-width:110px;aspect-ratio:3/4;container-type:inline-size;border-radius:6px;cursor:grab;touch-action:none;position:relative}
+.letters span b{position:absolute;inset:0;display:grid;place-items:center;font:italic 900 78cqi/1 Archivo,system-ui,sans-serif;border-radius:inherit;background:var(--c);color:var(--t)}
+.letters span:active{cursor:grabbing;z-index:5}
+.letters span.back{transition:transform .6s cubic-bezier(.2,1.4,.3,1)}
+.grab{display:flex;justify-content:center;gap:16px;align-items:center;flex-wrap:wrap;color:var(--mute-d);font-size:14px;margin-bottom:26px}
+
+.mosaic{background:var(--paper)}
+/* ===== ثيمين: داكن (الافتراضي) وفاتح + شبكة متحركة ===== */
+:root{--paper:#07080f;--ink:#eef4ff;--card:#0e1020;--mute:#9fb0cc;--line:#222740;--blue:var(--c3);color-scheme:dark}
+:root[data-mode=light]{--paper:#eef3f9;--ink:#07142a;--card:#ffffff;--mute:#4d5b76;--line:#cfdbea;--blue:#0a6fc0;color-scheme:light}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#glows{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
+#glows i{position:absolute;left:0;top:0;border-radius:50%;will-change:transform}
+::selection{background:var(--c1);color:#fff}
+.hero,.grow,.dark,.mosaic,.hs,footer{background:none;color:var(--ink)}
+.hero{padding-bottom:20px}.hero p,.stats span,.cta .lead{color:var(--mute)}.stats{border-color:var(--line)}
+.hero h1 .hi{background:linear-gradient(120deg,var(--c3),#6f74e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-mode=light] .hero h1 .hi{background-image:linear-gradient(120deg,var(--c1),var(--c2))}
+.hero h1 span{padding-inline:.02em}.hero h1 b{animation:none}
+.hero .btn.w{background:linear-gradient(120deg,var(--c1),var(--c2));border-color:transparent;color:#fff}
+.dark .lead,.why p{color:var(--mute)}
+.exp article,.vm div,.track div,.chips button,input,textarea,details{background:var(--card);color:var(--ink);border-color:var(--line)}
+.exp article{border:1px solid var(--line)}.exp li,.why,.why div{border-color:var(--line)}.exp p,.track p{color:var(--mute)}
+.track div{border:1px solid var(--line)}
+details{border:1px solid var(--line);border-radius:14px;padding:0 20px;margin-bottom:10px}
+.chips button[aria-pressed=true],.btn.d{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+footer{border-top:1px solid var(--line);color:var(--mute)}.cols b,.copy{color:var(--ink)}.grab{color:var(--mute)}
+section.cta{margin:0 var(--pad);border-radius:28px;background:var(--grad);color:#fff}.cta .lead{color:#e4eeff}
+.track h3{margin-top:auto}
+/* من نحن: نص + لوجو */
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.about h2{font-size:clamp(1.8rem,3.4vw,3.2rem)}
+.big{font-size:clamp(1.1rem,1.75vw,1.6rem);font-weight:600;line-height:1.7;max-width:36ch;margin-top:24px}
+html[lang=ar] .big{line-height:2}
+.big span{opacity:.18}
+.about .vm{margin-top:30px;grid-template-columns:1fr 1fr;gap:14px}.about .vm div{padding:22px;border:1px solid var(--line);font-size:14px}
+.brand{position:relative;aspect-ratio:1;display:grid;place-items:center;perspective:900px}
+.brand .ring{position:absolute;inset:0;border:1px dashed var(--line);border-radius:50%}.brand .ring+.ring{inset:11%;border-style:solid;border-top-color:var(--c3)}
+.tile{position:relative;width:68%;aspect-ratio:1;border-radius:28px;background:linear-gradient(130deg,var(--c1),var(--c2));box-shadow:0 30px 70px rgba(var(--c1r),.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;transform-style:preserve-3d;color:#fff;container-type:inline-size}
+.tile i{display:block;width:76%;aspect-ratio:952/408;background:url(img/logo.png) center/contain no-repeat;transform:translateZ(50px)}
+.tile small{font-size:5.4cqi;letter-spacing:.42em;direction:ltr;transform:translateZ(30px)}
+.tile::after{content:"+";position:absolute;top:10px;right:18px;font:300 30px/1 Archivo,sans-serif;opacity:.6}
+@media(max-width:900px){.about{grid-template-columns:1fr}.brand{order:-1;max-width:340px;width:100%;margin:0 auto}}
+@media(max-width:520px){.about .vm{grid-template-columns:1fr}}
+/* زرار الثيم وانتقال اللون */
+#mode{min-width:40px;width:40px;padding:0;font-size:18px}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(max-width:480px){nav{gap:10px;padding-inline-start:16px}}
+
+/* لوجو حر من غير خلفية */
+:root{--l1:#ffffff;--l2:#7fd6ff}:root[data-mode=light]{--l1:var(--c1);--l2:var(--c2)}
+.brand{aspect-ratio:1}
+.brand::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,160,240,.32),transparent);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.14);opacity:.6}}
+.tile{width:88%;aspect-ratio:auto;background:none;box-shadow:none;border-radius:0;gap:28px;color:var(--ink)}
+.tile::after{content:none}
+.tile svg{width:100%;overflow:visible;transform:translateZ(60px);filter:drop-shadow(0 18px 30px rgba(var(--c1r),.45))}
+#lp{stroke:var(--c3);stroke-width:2.5}
+/* ماوس دايرة */
+.has-cur,.has-cur a,.has-cur button,.has-cur summary,.has-cur .letters span{cursor:none}
+.has-cur input,.has-cur textarea{cursor:text}
+.cur{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:999;translate:-50% -50%;opacity:0;box-shadow:0 0 0 1px rgba(7,11,28,.4)}
+#cdot{width:8px;height:8px;background:#fff}
+#cring{width:38px;height:38px;border:1.5px solid #fff;transition:width .25s,height .25s,background .25s}
+#cring.big{width:68px;height:68px;background:rgba(255,255,255,.28)}#cring.down{width:26px;height:26px}
+.ink-run::view-transition-new(root){will-change:clip-path}
+
+#cdot{width:7px;height:7px}#cring{width:42px;height:42px;border-color:#ffffff66}
+#cring.big{width:64px;height:64px;background:#ffffff1f;border-color:#ffffff88}
+
+:root{--nav:rgba(255,255,255,.94);--navfg:#07142a;--navlogo:#0a6fc0}
+:root[data-mode=light]{--nav:rgba(7,11,28,.92);--navfg:#fff;--navlogo:#fff}
+nav{background:var(--nav);color:var(--navfg);box-shadow:0 8px 30px rgba(0,0,0,.18);backdrop-filter:none}
+nav .logo{background:none;display:block;color:var(--navlogo)}nav .logo svg{width:100%;height:100%;display:block}
+nav a.l:hover{color:var(--c1)}
+
+html,main,footer,#who{overflow-x:clip}
+/* الفوتر بيعكس لونه زي الهيدر */
+:root{--foot:#f5f7fb;--footfg:#07142a;--footmute:#4d5b76;--footline:#cfdbea}
+:root[data-mode=light]{--foot:#070b1c;--footfg:#ffffff;--footmute:#a3adc8;--footline:#232b4c}
+footer{background:var(--foot);color:var(--footmute);border-top:0;border-radius:32px 32px 0 0}
+footer .cols b,footer .copy{color:var(--footfg)}footer .grab{color:var(--footmute)}footer .grab .btn{color:var(--footfg)}
+footer .letters span:nth-child(4n+2){--c:var(--footfg)!important;--t:var(--foot)!important}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.grow,.hs{height:auto!important}.grow .pin,.hs .pin{position:static}.grow .pin{height:auto}.frame{height:80vh;transform:none!important}.track{flex-wrap:wrap;width:auto;transform:none!important}.big span{opacity:1}}
+
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}
+.ribbon{margin:90px calc(var(--pad)*-1) 30px;width:auto;transform:rotate(-4deg) scale(1.04);background:linear-gradient(100deg,var(--c1),var(--c2));padding:22px 0;box-shadow:0 24px 60px rgba(10,60,140,.4)}
+.marq{overflow:hidden;direction:ltr}
+.marq>div{display:flex;width:max-content;animation:run 40s linear infinite}
+.marq:hover>div{animation-play-state:paused}
+.logo-chip{flex:none;display:grid;place-items:center;width:230px;height:128px;margin-right:20px;padding:16px 22px;border-radius:20px;background:#fff}
+.logo-chip img{max-width:100%;max-height:96px;width:auto;height:auto;object-fit:contain;min-height:0}
+.logo-chip[data-b=swiss]{background:#9c1620}.logo-chip[data-b=renee]{background:#2b7ca6}.logo-chip[data-b=lb]{background:#1a1a1a}.logo-chip[data-b=fastcars]{background:#0b0b0d}
+#contact{text-align:center;padding-block:clamp(90px,14vh,170px)}
+#contact .eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:.95rem;color:var(--mute);margin:0 0 22px}
+#contact h2{font-family:Anton,Alexandria,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(3rem,8vw,7.2rem);line-height:1.04;letter-spacing:0;max-width:14ch;margin:0 auto;text-wrap:balance;color:var(--ink)}
+[dir=rtl] #contact h2{font-family:Alexandria,sans-serif;font-weight:900;line-height:1.3;font-size:clamp(2.4rem,6vw,5.4rem)}
+[dir=rtl] #contact .eyebrow{letter-spacing:0;font-size:1.1rem}
+#contact .lead{max-width:60ch;margin:30px auto 0;font-size:1.25rem}
+#social{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:36px}
+.wa{display:inline-flex;align-items:center;gap:12px;min-height:72px;padding:0 44px;border:0;border-radius:99px;background:var(--ink);color:var(--paper);font-family:inherit;font-size:1.15rem;font-weight:700;text-decoration:none;transition:transform .3s,background .3s,color .3s}
+.wa svg{width:26px;height:26px;fill:currentColor}
+.wa:hover{background:var(--c);color:#04210f;transform:translateY(-3px) scale(1.04)}
+.others{display:flex;gap:14px}
+.ico{display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent;transition:border-color .3s,transform .3s}
+.ico svg{width:22px;height:22px;fill:var(--c)}
+.ico:hover{border-color:var(--c);transform:translateY(-3px)}
+.soon{min-height:1.5em;margin:0;color:var(--mute);font-size:.95rem}
+@media(max-width:600px){.logo-chip{width:170px;height:100px;margin-right:12px;padding:12px 16px}.logo-chip img{max-height:74px}.ribbon{margin-top:56px;padding:14px 0}}
+
+
+#intro{position:fixed;inset:0;z-index:99999;pointer-events:all}
+#intro.off{display:none}
+#intro .ic{position:absolute;inset:0;display:flex}
+#intro .ic b{flex:1 0 0;display:block;margin:0 -.5px;background:linear-gradient(135deg,var(--c1),var(--c2));background-size:100vw 100vh;will-change:transform}
+#intro .lg{position:absolute;inset:0;display:grid;place-items:center}
+#intro svg{width:min(40vw,340px);height:auto;overflow:visible}
+#intro .dot{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff}
+
+.sendm{margin-top:22px;background:none;border:0;color:inherit;opacity:.75;text-decoration:underline;font:inherit;cursor:pointer}.sendm:hover{opacity:1}
+dialog.cform{background:#0c1330;color:#eef2fb;border:1px solid var(--c3);border-radius:22px;padding:28px;width:min(520px,94vw);max-height:92vh;box-shadow:0 0 60px -10px rgba(var(--c3r),.5)}
+dialog.cform::backdrop{background:rgba(4,8,22,.7);backdrop-filter:blur(8px)}
+.cform h3{margin:0 0 16px;font-size:1.5rem}.cform form{display:grid;gap:12px}.cform label{display:grid;gap:5px;font-size:.85rem;color:#9aa4c0}
+.cform input,.cform textarea,.cform select{font:inherit;color:#fff;background:#141c3d;border:1px solid #2b3560;border-radius:12px;padding:11px 13px;width:100%}.cform textarea{min-height:110px;resize:vertical}
+.cform input:focus,.cform textarea:focus,.cform select:focus{outline:2px solid var(--c3);border-color:transparent}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.cform .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}.cform .msg{min-height:1.4em;font-weight:600}.cform .msg.bad{color:#ff8a8a}.cform .msg.ok{color:#5be3a8}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:40px}.vc{position:relative;border-radius:18px;overflow:hidden;background:var(--ink2);aspect-ratio:16/10;border:0;padding:0;cursor:pointer;color:#fff;text-align:start}
+.vc img,.vc video,.vc iframe{width:100%;height:100%;object-fit:cover;display:block;border:0}.vc .vt{position:absolute;inset:auto 0 0 0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(5,8,20,.85));font-weight:700}
+.vc .pl{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(8px);display:grid;place-items:center}.vc .pl:after{content:"";border-left:16px solid #fff;border-block:10px solid transparent;margin-inline-start:5px}
+.stars{color:#f5b301;letter-spacing:2px}
+.peb-home,.peb-home body{overflow:auto!important;height:auto!important}.peb-home body>*:not(.peb-host){display:none!important}</style>
+<canvas id="net" aria-hidden="true"></canvas>
+<div id="intro" aria-hidden="true"><div class="ic"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="lg"><svg viewBox="0 0 952 408"><g fill="#fff" fill-rule="evenodd"><path id="iMark" d="M24.2,406.1C24.3,405.0 25.1,402.3 25.7,400.0C26.4,397.6 27.5,393.7 28.0,391.2C28.6,388.8 29.6,384.9 30.2,382.8C30.9,380.6 31.8,376.4 32.3,373.5C32.8,370.2 33.6,367.2 34.5,365.5C35.2,364.0 36.0,361.7 36.2,360.5C36.6,357.8 39.0,347.4 41.3,337.8C42.3,333.9 43.5,328.9 44.0,326.8C44.5,324.6 45.5,321.2 46.2,319.2C46.9,317.3 47.8,313.7 48.2,311.1C48.6,308.6 49.7,304.4 50.5,301.9C51.3,299.3 52.3,295.4 52.7,293.2C53.1,291.1 54.1,287.4 54.7,285.1C56.3,279.8 56.3,278.0 54.8,276.2L53.6,274.8L31.7,274.8C11.8,274.8 9.6,274.7 8.2,273.9C6.1,272.8 5.8,271.5 6.7,268.6C7.1,267.3 7.7,264.8 8.0,263.0C8.3,261.2 9.2,257.8 10.0,255.5C10.8,253.2 11.9,248.6 12.5,245.5C13.0,242.3 13.8,238.8 14.3,237.8C14.7,236.7 15.5,233.5 16.1,230.5C16.6,227.6 17.5,223.9 18.0,222.2C18.5,220.6 19.5,216.8 20.2,213.9C20.9,211.0 22.0,207.4 22.5,205.9C23.1,204.4 23.8,201.9 24.1,200.2C24.3,198.6 25.1,195.4 25.8,193.1C26.5,190.9 27.6,186.3 28.3,182.9C28.9,179.5 29.9,175.3 30.5,173.5C31.0,171.7 31.8,168.3 32.2,165.9C32.6,163.6 33.5,160.3 34.0,158.7C34.6,157.1 35.6,153.2 36.3,150.0C37.0,146.9 38.0,143.3 38.5,142.0C39.0,140.7 39.7,137.9 40.0,135.7C40.3,133.5 41.1,130.0 41.8,128.0C42.4,125.9 43.4,122.0 44.0,119.2C44.5,116.5 45.5,112.7 46.2,110.8C46.9,108.8 47.7,105.8 48.0,104.1C48.3,102.3 49.3,98.5 50.2,95.6C51.1,92.6 52.0,89.2 52.2,87.9C52.4,86.5 53.0,84.2 53.5,82.7C54.1,81.1 55.1,77.1 55.8,73.8C56.5,70.5 57.6,66.0 58.2,63.8C58.9,61.5 59.6,58.9 59.8,57.8C60.0,56.6 61.6,50.0 63.4,43.0C65.2,36.0 67.3,27.4 68.1,24.0C69.4,18.2 71.4,11.2 72.6,7.9C72.9,7.2 73.5,6.4 73.9,6.3C75.0,5.8 247.9,5.8 255.4,6.3C262.8,6.7 281.7,9.7 285.1,11.0C286.5,11.6 289.2,12.4 291.0,12.8C292.8,13.2 295.1,14.2 296.2,14.9C297.3,15.6 299.3,16.8 300.5,17.5C307.5,21.3 315.7,28.1 318.8,32.6C319.6,33.8 320.8,35.5 321.6,36.5C322.3,37.5 323.3,39.1 323.7,40.2C324.2,41.2 325.2,43.0 326.0,44.1C326.8,45.2 327.7,47.3 328.0,48.8C328.3,50.3 329.1,53.2 329.8,55.1C332.5,62.9 332.7,79.2 330.3,91.2C329.6,94.8 328.6,99.8 328.2,102.2C327.8,104.7 326.8,108.8 326.0,111.2C325.2,113.7 324.2,117.1 323.8,118.8C323.3,120.4 322.4,123.1 321.8,124.8C321.1,126.4 320.1,129.1 319.6,130.8C318.1,135.2 315.0,142.6 314.2,143.5C313.8,144.0 312.8,145.8 311.9,147.5C311.1,149.3 310.0,151.2 309.6,151.7C309.1,152.2 308.3,153.3 307.8,154.2C306.4,156.5 302.8,161.1 299.7,164.8C298.3,166.4 296.6,168.6 295.9,169.6C293.4,173.4 274.1,189.4 268.2,192.6C267.1,193.2 265.5,194.2 264.6,194.9C263.8,195.5 262.0,196.4 260.7,196.8C259.3,197.2 257.4,198.1 256.4,198.7C255.4,199.4 253.3,200.3 251.7,200.8C250.1,201.2 247.8,202.2 246.7,202.8C245.6,203.4 242.6,204.5 240.0,205.2C237.4,205.9 234.1,206.9 232.8,207.5C229.4,208.8 210.8,211.9 202.7,212.5C199.2,212.7 180.5,213.1 161.2,213.3C133.1,213.5 126.0,213.7 125.2,214.3C123.8,215.1 121.1,222.4 120.2,227.8C119.8,229.9 119.2,232.9 118.8,234.2C118.4,235.6 117.5,239.4 116.7,242.7C116.0,246.0 114.8,250.8 113.9,253.4C113.1,256.1 112.1,260.2 111.7,262.5C111.3,264.8 110.6,267.8 110.2,269.0C109.6,270.7 109.5,271.6 109.9,272.6C111.0,275.4 111.5,275.5 133.3,275.5C144.3,275.5 154.0,275.5 154.9,275.4C158.6,275.4 158.9,277.5 155.9,281.4C153.7,284.1 152.9,285.2 146.8,293.9C144.9,296.5 141.6,300.7 139.5,303.1C136.1,307.1 134.6,309.0 129.5,316.5C128.5,317.9 126.8,320.2 125.7,321.7C124.6,323.1 122.3,326.2 120.6,328.5C118.9,330.8 116.5,334.0 115.2,335.5C114.0,337.0 112.6,338.9 112.1,339.7C111.6,340.5 109.9,342.8 108.2,344.9C105.1,348.9 100.1,355.6 97.4,359.7C96.5,361.0 95.1,362.9 94.2,363.9C93.4,364.9 92.1,366.6 91.4,367.8C90.1,369.6 87.6,372.9 82.5,379.2C80.1,382.2 73.0,391.8 71.2,394.4C70.5,395.4 69.0,397.6 67.7,399.2C66.5,400.9 64.7,403.5 63.6,405.1L61.8,408.0L42.8,408.0L23.9,408.0L24.2,406.1ZM180.2,155.1C181.9,154.0 192.2,150.4 197.5,149.0C199.3,148.5 202.8,147.5 205.2,146.8C207.7,146.1 212.3,145.2 215.5,144.8C220.4,144.1 233.8,143.0 236.7,143.0C237.2,143.0 238.2,142.3 239.0,141.5L240.5,140.1L240.5,109.3L240.5,78.6L239.2,77.6C238.3,76.8 236.9,76.5 233.1,76.3C220.7,75.6 204.6,73.0 199.8,70.9C198.4,70.3 195.3,69.3 192.9,68.7C190.5,68.0 187.6,67.1 186.6,66.5C183.8,65.1 177.0,63.4 175.4,63.8C174.6,63.9 173.4,64.8 172.7,65.6C170.6,68.2 162.4,75.5 159.5,77.4C153.7,81.3 150.6,83.2 147.5,84.6C145.7,85.4 143.7,86.5 143.0,87.0C142.3,87.5 140.7,88.2 139.5,88.5C138.3,88.8 136.5,89.6 135.5,90.2C134.5,90.8 132.6,91.6 131.2,91.9C129.9,92.3 126.8,93.4 124.5,94.5C122.2,95.6 119.0,96.7 117.6,97.0C116.1,97.3 113.2,98.2 111.1,99.0C109.0,99.8 105.1,100.9 102.5,101.5C95.1,103.2 94.8,103.7 100.4,104.8C104.1,105.5 126.3,105.7 140.8,105.1C148.7,104.8 148.8,104.7 150.7,103.2C156.5,98.7 157.6,98.0 159.3,97.5C164.9,96.0 169.1,98.0 173.1,104.2C175.6,108.1 175.7,110.2 173.2,114.3C170.0,119.7 166.4,122.5 162.6,122.5C159.7,122.5 155.0,120.2 152.0,117.3C150.5,115.8 148.7,114.5 148.1,114.3C147.0,113.9 117.5,113.3 107.0,113.3C100.4,113.4 96.9,114.1 97.1,115.4C97.2,115.8 98.2,116.5 99.3,116.9C100.4,117.3 102.6,118.1 104.2,118.8C105.9,119.4 109.4,120.4 112.0,121.0C114.6,121.5 117.9,122.4 119.2,123.0C120.6,123.6 123.5,124.7 125.8,125.5C136.6,129.3 139.5,130.4 140.8,131.4C141.6,131.9 143.4,132.7 144.8,133.2C146.1,133.6 148.4,134.8 149.7,135.7C151.1,136.7 152.5,137.5 152.8,137.5C153.1,137.5 154.2,138.1 155.0,138.9C155.9,139.6 157.8,141.0 159.3,142.0C164.1,145.2 167.3,147.9 170.5,151.3C172.2,153.2 174.1,155.0 174.7,155.4C176.3,156.2 178.4,156.1 180.2,155.1ZM288.8,142.4C292.1,141.5 294.4,138.6 296.3,133.0C296.8,131.5 297.9,128.7 298.8,126.8C299.7,124.8 300.5,123.0 300.5,122.6C300.5,122.2 301.2,120.3 302.0,118.3C302.8,116.4 303.7,113.4 304.0,111.8C304.3,110.1 305.3,105.8 306.2,102.2C308.0,95.3 309.4,83.5 308.8,80.4C308.6,79.5 308.0,78.2 307.4,77.7C306.5,76.8 305.1,76.7 282.0,76.6L257.6,76.4L256.2,77.7L254.8,78.9L254.9,109.0C255.0,129.5 255.3,139.5 255.6,140.4C256.8,142.8 257.7,143.0 272.8,143.0C281.4,143.0 287.5,142.8 288.8,142.4Z"/><path class="iL" d="M161.4,367.5C160.1,366.7 160.3,362.9 161.8,359.2C162.5,357.6 163.7,354.4 164.5,352.2C165.2,350.1 166.3,347.1 166.9,345.8C167.5,344.4 168.4,341.8 169.0,340.0C172.2,330.6 173.0,328.4 174.0,326.6C174.5,325.5 175.5,322.8 176.1,320.7C176.6,318.5 177.5,316.0 178.0,315.0C178.5,314.0 179.4,311.7 180.0,309.8C180.6,307.8 181.6,305.4 182.1,304.3C183.4,301.8 186.8,292.2 187.8,288.4C189.0,283.8 191.7,278.2 193.2,277.2C194.4,276.4 195.5,276.4 204.4,276.7C212.8,277.0 214.3,277.1 214.9,277.8C215.8,279.1 215.6,280.6 214.2,283.2C213.5,284.5 212.5,287.1 212.0,288.9C210.4,294.6 206.7,305.1 205.6,307.2C205.1,308.4 204.4,310.1 204.0,311.2C203.7,312.4 202.7,314.7 201.9,316.6C201.2,318.4 200.3,321.1 199.9,322.6C199.6,324.0 198.6,326.9 197.7,329.0C196.8,331.1 195.9,333.5 195.7,334.5C195.5,335.5 194.6,337.9 193.7,340.0C192.8,342.1 191.9,344.5 191.7,345.5C191.3,347.5 187.7,357.0 185.4,362.2C182.7,368.3 183.4,368.0 172.0,368.0C166.3,368.0 161.9,367.8 161.4,367.5Z"/><path class="iL" d="M201.0,368.0C198.5,367.4 199.2,365.9 204.1,360.8C209.6,355.0 235.2,329.6 238.6,326.5C241.7,323.7 242.9,320.7 242.1,317.8C241.7,316.7 240.7,313.2 239.8,310.0C238.9,306.8 237.7,303.0 237.1,301.5C233.3,290.8 230.7,280.9 231.2,278.8C231.7,276.7 233.9,276.4 246.9,276.6L258.5,276.8L259.7,278.0C261.2,279.6 263.6,285.5 265.0,291.0C265.6,293.5 266.5,295.7 267.1,296.4C268.6,297.9 270.7,297.9 271.9,296.2C273.2,294.3 281.7,285.7 286.5,281.4C289.0,279.2 291.6,277.4 292.7,277.0C294.3,276.5 297.5,276.4 306.2,276.7C317.5,277.0 319.0,277.2 319.0,278.7C319.0,279.1 315.1,283.2 310.4,287.8C295.3,302.7 285.3,312.3 282.3,315.1C278.8,318.3 276.5,321.7 276.5,323.5C276.5,324.3 277.2,327.1 278.0,329.8C278.8,332.5 279.7,336.2 280.0,337.9C280.3,339.6 281.3,343.0 282.2,345.4C283.1,347.8 284.1,350.8 284.3,352.0C284.5,353.2 285.3,355.9 286.1,357.9C287.9,362.6 288.3,365.4 287.3,366.8C286.6,367.7 285.8,367.8 274.2,368.0C260.3,368.4 259.3,368.2 257.6,365.3C257.0,364.5 256.1,361.9 255.6,359.8C254.6,355.8 252.8,349.9 252.0,348.5C251.3,347.1 250.1,346.8 248.7,347.5C247.9,347.9 243.5,352.0 239.0,356.6C234.4,361.2 229.6,365.7 228.2,366.6C225.4,368.4 225.5,368.4 212.5,368.0C208.0,367.9 203.8,367.9 203.2,368.1C202.7,368.3 201.7,368.2 201.0,368.0Z"/><path class="iL" d="M300.6,368.0C297.8,367.6 297.6,366.7 299.5,361.4C300.4,358.9 301.7,355.7 302.3,354.4C302.9,353.1 304.0,350.1 304.6,347.7C305.2,345.2 306.8,340.6 308.1,337.2C309.5,333.9 311.3,328.9 312.2,326.0C313.1,323.1 314.8,318.3 316.0,315.2C317.2,312.2 318.6,308.4 319.1,306.8C319.6,305.1 320.5,302.6 321.1,301.2C321.7,299.9 323.1,296.1 324.3,292.8C327.4,284.5 329.0,280.5 329.6,279.1C330.8,276.8 331.2,276.8 366.5,276.6C384.8,276.5 400.5,276.6 401.4,276.7C402.3,276.9 403.3,277.6 403.8,278.3C404.6,279.4 404.6,279.8 403.8,282.8C402.7,287.0 399.8,292.8 398.4,293.6C397.5,294.1 392.0,294.2 373.9,294.2C351.9,294.2 350.5,294.3 349.6,295.2C348.3,296.3 344.7,303.7 344.2,306.0C344.0,307.0 343.3,309.1 342.6,310.8C341.0,314.7 338.2,322.3 336.7,327.0C336.0,329.1 335.0,331.9 334.4,333.2C333.9,334.6 332.9,337.3 332.3,339.2C331.6,341.2 330.7,343.6 330.3,344.7C329.3,347.0 329.8,348.8 331.6,349.4C332.2,349.7 342.6,349.9 354.7,350.0C367.8,350.0 377.1,350.3 377.6,350.5C378.2,350.9 378.5,351.6 378.5,352.6C378.5,355.1 374.6,365.8 373.2,367.1L371.9,368.2L337.1,368.3C317.9,368.3 301.5,368.2 300.6,368.0ZM374.2,330.6C373.1,330.4 366.4,330.3 359.2,330.3C344.6,330.4 344.5,330.4 344.5,327.0C344.5,324.4 349.0,315.2 350.6,314.7C351.2,314.5 358.9,314.4 367.8,314.4C384.8,314.6 386.0,314.8 386.0,317.1C386.0,318.2 383.8,325.4 382.8,327.5C382.2,328.8 378.4,331.0 377.0,330.9C376.6,330.9 375.4,330.7 374.2,330.6Z"/><path class="iL" d="M387.4,367.6C386.9,367.2 386.5,366.5 386.5,365.9C386.5,364.5 389.0,356.0 390.0,354.0C390.5,353.0 391.6,350.2 392.5,347.8C393.3,345.3 394.3,343.0 394.5,342.7C394.8,342.4 396.2,338.2 397.8,333.4C399.3,328.7 401.2,323.1 402.1,321.0C404.6,314.8 406.8,308.8 407.7,305.4C408.2,303.7 409.1,301.2 409.8,300.0C410.4,298.7 411.4,295.8 412.0,293.5C412.6,291.1 413.7,287.7 414.5,285.8C415.3,283.8 416.2,281.5 416.5,280.7C418.0,276.7 421.1,275.8 432.3,276.4C440.2,276.8 441.5,277.2 441.5,279.1C441.5,280.6 435.6,297.7 434.0,301.0C433.3,302.5 432.4,305.1 432.0,306.8C431.7,308.4 430.7,311.6 429.8,313.8C427.2,319.9 425.0,325.9 424.0,329.2C423.6,330.9 422.8,333.0 422.3,334.0C421.3,335.8 418.0,345.7 418.0,346.7C418.0,347.1 418.5,347.8 419.1,348.3C420.1,349.2 421.3,349.3 442.9,349.4C455.5,349.4 466.0,349.5 466.3,349.5C467.4,349.5 468.5,351.1 468.5,352.6C468.5,353.5 467.8,355.8 466.9,357.7C462.5,367.7 462.6,367.5 461.1,367.8C460.4,367.9 443.7,368.1 424.1,368.2C395.4,368.2 388.2,368.1 387.4,367.6Z"/><path class="iL" d="M476.6,367.6C475.6,366.5 476.1,362.8 477.7,359.6C478.4,358.3 479.3,355.9 479.8,354.2C480.2,352.6 481.2,350.2 481.8,348.9C482.5,347.6 483.5,344.8 484.1,342.7C484.6,340.5 485.5,337.9 486.0,336.9C486.6,335.9 487.4,333.5 487.9,331.6C488.5,329.7 489.2,327.6 489.5,327.0C489.8,326.3 491.0,323.3 492.1,320.3C494.2,314.5 496.6,308.0 500.0,298.5C501.2,295.3 502.8,290.6 503.7,288.0C505.8,282.0 507.7,278.2 509.2,277.3C510.2,276.6 515.0,276.5 545.6,276.4C579.7,276.3 580.9,276.3 581.9,277.2C583.3,278.4 583.3,280.1 581.8,283.2C581.2,284.6 580.3,287.0 579.8,288.5C578.8,291.6 577.8,292.9 576.0,293.7C575.2,294.0 567.4,294.2 552.0,294.2C524.9,294.3 526.6,293.9 524.5,300.1C523.8,302.1 522.7,304.8 522.1,306.1C521.5,307.3 521.0,308.6 521.0,309.0C521.0,309.4 520.2,311.9 519.2,314.5C516.2,322.4 514.0,328.5 512.3,333.5C511.4,336.1 510.1,339.3 509.5,340.5C508.9,341.6 508.3,343.8 508.1,345.3C507.9,347.5 508.0,348.0 508.9,348.9C510.0,350.0 510.1,350.0 532.3,349.8C558.4,349.6 557.1,349.4 556.1,354.2C555.2,358.7 551.4,367.1 550.0,367.9C549.0,368.4 541.2,368.5 513.1,368.4C482.2,368.3 477.3,368.2 476.6,367.6ZM527.2,330.1C523.7,329.8 522.0,329.0 522.0,327.7C522.0,327.3 522.4,326.1 523.0,324.9C523.5,323.7 524.3,321.5 524.7,320.0C525.2,318.2 526.0,316.7 527.0,315.8L528.5,314.3L545.4,314.3C561.1,314.2 562.3,314.3 563.2,315.2C564.4,316.4 563.9,318.9 561.5,324.2C558.5,330.6 559.7,330.2 544.1,330.3C536.8,330.4 529.2,330.2 527.2,330.1Z"/><path class="iL" d="M597.2,368.0C593.4,367.4 585.0,365.0 583.0,364.0C579.6,362.2 576.9,359.0 575.4,355.0C574.2,351.8 574.0,350.5 574.0,346.0C574.0,339.2 576.2,328.0 578.4,323.3C579.3,321.5 580.0,319.7 580.0,319.3C580.0,317.7 588.6,301.8 591.1,298.9C595.4,293.8 602.4,287.1 604.9,285.7C606.2,284.9 607.6,284.0 608.0,283.7C609.1,282.8 617.5,279.2 620.8,278.2C622.1,277.8 626.7,277.1 630.9,276.7C637.6,276.1 639.4,276.1 646.3,276.7C653.8,277.5 654.2,277.6 658.7,279.7C664.1,282.3 667.1,285.2 669.6,290.0C671.2,293.1 671.2,293.5 671.2,298.8C671.2,304.9 670.3,307.6 667.8,309.0C666.4,309.7 666.0,309.8 654.7,309.6C644.9,309.5 644.6,309.4 644.0,304.4C643.4,299.5 642.5,298.3 637.3,295.6C633.7,293.6 631.3,293.6 625.7,295.2C620.5,296.7 619.9,297.0 615.9,300.6C610.3,305.6 607.2,310.6 603.9,320.2C603.4,321.9 602.4,324.1 601.9,325.2C600.7,327.5 599.5,333.6 599.5,337.3C599.4,347.3 605.6,352.0 615.9,349.7C618.1,349.3 620.5,348.5 621.2,348.1C625.0,345.6 627.2,343.7 630.3,340.5C635.3,335.3 635.7,335.1 647.9,335.1C657.3,335.0 658.0,335.1 658.5,336.0C658.8,336.5 659.0,337.4 659.0,337.9C659.0,339.6 651.7,349.8 647.0,354.5C642.2,359.3 633.6,363.8 626.2,365.5C623.5,366.1 619.9,366.9 618.2,367.3C614.7,368.1 600.8,368.6 597.2,368.0Z"/><path class="iL" d="M686.4,367.5L685.3,366.6L687.6,359.4C688.9,355.5 690.5,350.8 691.2,349.0C694.3,341.4 695.5,338.1 696.0,336.0C696.3,334.8 697.0,332.9 697.5,331.9C698.1,330.9 699.2,327.9 700.0,325.2C700.9,322.5 702.0,319.5 702.5,318.5C703.0,317.5 703.6,315.6 704.0,314.2C704.3,312.9 705.1,310.5 705.8,309.0C709.3,300.7 710.1,298.4 709.5,296.9C708.6,294.9 706.7,294.5 697.5,294.5C687.4,294.5 686.8,294.2 687.1,290.5C687.4,287.4 691.4,278.6 693.0,277.4C694.2,276.6 696.3,276.5 729.8,276.4C764.0,276.3 765.5,276.3 766.5,277.2C767.9,278.5 767.8,280.0 766.0,283.4C765.2,285.0 764.2,287.6 763.8,289.2C763.4,290.9 762.6,292.6 762.1,293.2C760.8,294.4 755.9,294.9 745.5,295.0C739.9,295.0 738.0,295.2 737.1,295.8C735.8,296.7 733.6,301.4 731.8,306.8C730.3,311.5 727.1,320.5 725.3,325.0C724.6,326.8 723.7,329.3 723.3,330.5C722.9,331.7 722.2,333.9 721.6,335.2C719.5,340.5 714.5,354.1 712.7,359.5C709.6,368.6 710.0,368.4 697.3,368.4C688.6,368.4 687.4,368.4 686.4,367.5Z"/><path class="iL" d="M748.8,367.6C747.7,366.3 748.1,363.4 749.8,360.0C750.4,358.7 751.3,356.4 751.8,354.7C752.2,353.1 753.2,350.2 754.0,348.2C754.8,346.3 756.1,342.6 757.0,340.0C760.8,328.9 761.4,327.2 762.4,325.2C762.9,324.1 763.9,321.7 764.5,319.8C765.1,317.9 765.9,315.7 766.3,315.0C766.6,314.3 767.5,311.8 768.2,309.5C769.4,305.2 772.6,296.2 774.4,291.8C775.0,290.4 776.4,286.8 777.6,283.8C780.9,275.4 777.2,276.2 811.7,276.3C845.8,276.3 844.6,276.2 849.1,280.9C855.3,287.4 855.5,296.2 849.7,305.0C846.8,309.3 840.3,315.2 836.5,317.0C835.2,317.6 833.0,318.8 831.5,319.7C829.2,321.0 828.7,321.6 828.6,322.9C828.5,324.1 828.7,324.6 829.8,325.3C832.0,326.8 834.6,332.9 834.9,337.5C835.1,340.7 834.9,342.4 833.3,348.8C831.3,356.6 828.8,364.5 827.6,366.3C827.2,367.0 826.2,367.7 825.3,368.0C823.3,368.6 803.2,368.6 801.9,368.0C800.6,367.3 800.7,364.6 802.2,361.1C804.2,356.3 806.6,345.6 806.3,343.1C805.6,338.2 802.3,333.8 798.9,333.2C795.1,332.6 793.5,331.7 793.5,330.2C793.5,327.9 797.0,318.2 798.3,317.0C799.1,316.2 800.5,315.8 803.3,315.4C809.9,314.6 814.1,313.1 817.2,310.5C818.8,309.3 820.8,307.1 821.8,305.8C823.2,303.7 823.5,302.9 823.5,300.7C823.5,298.4 823.3,297.9 822.0,296.6C821.1,295.7 819.7,294.9 818.9,294.7C818.0,294.6 813.2,294.5 808.2,294.6C799.4,294.7 799.0,294.8 797.8,296.0C797.1,296.6 796.4,297.6 796.2,298.2C796.0,298.8 795.2,300.9 794.3,303.0C793.4,305.1 792.4,307.9 792.1,309.3C791.8,310.7 791.0,313.1 790.3,314.6C789.6,316.1 788.3,319.5 787.3,322.3C784.6,330.2 778.2,347.6 777.4,349.5C776.9,350.5 776.2,352.7 775.8,354.4C774.6,358.8 771.6,366.0 770.4,367.2C769.5,368.2 768.7,368.3 759.6,368.4C750.2,368.5 749.7,368.5 748.8,367.6Z"/><path class="iL" d="M872.8,368.2C870.9,367.8 862.3,365.4 859.9,364.7C858.1,364.1 856.8,363.1 854.6,360.8C848.9,354.7 847.9,347.4 851.2,334.6C855.3,318.4 861.5,305.0 868.7,296.6C870.8,294.2 872.5,292.1 872.5,291.9C872.5,291.3 879.2,286.3 882.8,284.1C884.7,283.0 887.8,281.5 889.8,280.7C891.7,280.0 894.4,279.0 895.8,278.5C900.9,276.6 907.5,275.9 916.2,276.2C925.9,276.6 929.9,277.4 935.2,280.0C940.5,282.6 943.7,285.7 945.8,290.5C947.3,293.9 947.5,294.7 947.5,299.1C947.5,303.4 947.2,304.9 945.3,311.9C941.0,327.1 935.1,340.0 929.2,347.2C924.3,353.3 916.0,361.0 914.3,361.0C914.0,361.0 912.6,361.7 911.3,362.5C909.7,363.5 907.1,364.5 903.8,365.2C889.9,368.4 889.4,368.5 881.4,368.4C877.2,368.4 873.3,368.3 872.8,368.2ZM892.5,349.3C899.0,347.4 904.5,343.1 909.4,336.3C910.3,335.0 911.4,333.1 911.7,332.1C912.1,331.0 913.1,328.8 913.9,327.2C914.7,325.5 915.6,323.3 915.8,322.2C916.0,321.1 916.9,318.6 917.8,316.5C919.7,312.1 920.5,305.7 919.5,302.1C918.4,297.8 912.6,294.3 906.8,294.3C902.9,294.3 896.7,296.7 892.9,299.7C889.0,302.7 885.1,307.5 883.7,311.1C883.1,312.7 882.1,314.8 881.6,315.6C881.0,316.5 880.3,318.3 880.0,319.5C879.7,320.7 878.8,323.0 878.0,324.5C875.5,329.5 874.8,340.2 876.7,343.8C877.8,346.0 881.0,348.9 883.3,349.7C886.1,350.7 887.7,350.7 892.5,349.3Z"/></g></svg><span class="dot"></span></div></div>
+<nav aria-label="Main"><a class="logo" href="#top" aria-label="PixelElectro"><svg viewBox="0 0 952 408"><path fill="currentColor" fill-rule="evenodd" d="M24.2,406.1C24.3,405.0 25.1,402.3 25.7,400.0C26.4,397.6 27.5,393.7 28.0,391.2C28.6,388.8 29.6,384.9 30.2,382.8C30.9,380.6 31.8,376.4 32.3,373.5C32.8,370.2 33.6,367.2 34.5,365.5C35.2,364.0 36.0,361.7 36.2,360.5C36.6,357.8 39.0,347.4 41.3,337.8C42.3,333.9 43.5,328.9 44.0,326.8C44.5,324.6 45.5,321.2 46.2,319.2C46.9,317.3 47.8,313.7 48.2,311.1C48.6,308.6 49.7,304.4 50.5,301.9C51.3,299.3 52.3,295.4 52.7,293.2C53.1,291.1 54.1,287.4 54.7,285.1C56.3,279.8 56.3,278.0 54.8,276.2L53.6,274.8L31.7,274.8C11.8,274.8 9.6,274.7 8.2,273.9C6.1,272.8 5.8,271.5 6.7,268.6C7.1,267.3 7.7,264.8 8.0,263.0C8.3,261.2 9.2,257.8 10.0,255.5C10.8,253.2 11.9,248.6 12.5,245.5C13.0,242.3 13.8,238.8 14.3,237.8C14.7,236.7 15.5,233.5 16.1,230.5C16.6,227.6 17.5,223.9 18.0,222.2C18.5,220.6 19.5,216.8 20.2,213.9C20.9,211.0 22.0,207.4 22.5,205.9C23.1,204.4 23.8,201.9 24.1,200.2C24.3,198.6 25.1,195.4 25.8,193.1C26.5,190.9 27.6,186.3 28.3,182.9C28.9,179.5 29.9,175.3 30.5,173.5C31.0,171.7 31.8,168.3 32.2,165.9C32.6,163.6 33.5,160.3 34.0,158.7C34.6,157.1 35.6,153.2 36.3,150.0C37.0,146.9 38.0,143.3 38.5,142.0C39.0,140.7 39.7,137.9 40.0,135.7C40.3,133.5 41.1,130.0 41.8,128.0C42.4,125.9 43.4,122.0 44.0,119.2C44.5,116.5 45.5,112.7 46.2,110.8C46.9,108.8 47.7,105.8 48.0,104.1C48.3,102.3 49.3,98.5 50.2,95.6C51.1,92.6 52.0,89.2 52.2,87.9C52.4,86.5 53.0,84.2 53.5,82.7C54.1,81.1 55.1,77.1 55.8,73.8C56.5,70.5 57.6,66.0 58.2,63.8C58.9,61.5 59.6,58.9 59.8,57.8C60.0,56.6 61.6,50.0 63.4,43.0C65.2,36.0 67.3,27.4 68.1,24.0C69.4,18.2 71.4,11.2 72.6,7.9C72.9,7.2 73.5,6.4 73.9,6.3C75.0,5.8 247.9,5.8 255.4,6.3C262.8,6.7 281.7,9.7 285.1,11.0C286.5,11.6 289.2,12.4 291.0,12.8C292.8,13.2 295.1,14.2 296.2,14.9C297.3,15.6 299.3,16.8 300.5,17.5C307.5,21.3 315.7,28.1 318.8,32.6C319.6,33.8 320.8,35.5 321.6,36.5C322.3,37.5 323.3,39.1 323.7,40.2C324.2,41.2 325.2,43.0 326.0,44.1C326.8,45.2 327.7,47.3 328.0,48.8C328.3,50.3 329.1,53.2 329.8,55.1C332.5,62.9 332.7,79.2 330.3,91.2C329.6,94.8 328.6,99.8 328.2,102.2C327.8,104.7 326.8,108.8 326.0,111.2C325.2,113.7 324.2,117.1 323.8,118.8C323.3,120.4 322.4,123.1 321.8,124.8C321.1,126.4 320.1,129.1 319.6,130.8C318.1,135.2 315.0,142.6 314.2,143.5C313.8,144.0 312.8,145.8 311.9,147.5C311.1,149.3 310.0,151.2 309.6,151.7C309.1,152.2 308.3,153.3 307.8,154.2C306.4,156.5 302.8,161.1 299.7,164.8C298.3,166.4 296.6,168.6 295.9,169.6C293.4,173.4 274.1,189.4 268.2,192.6C267.1,193.2 265.5,194.2 264.6,194.9C263.8,195.5 262.0,196.4 260.7,196.8C259.3,197.2 257.4,198.1 256.4,198.7C255.4,199.4 253.3,200.3 251.7,200.8C250.1,201.2 247.8,202.2 246.7,202.8C245.6,203.4 242.6,204.5 240.0,205.2C237.4,205.9 234.1,206.9 232.8,207.5C229.4,208.8 210.8,211.9 202.7,212.5C199.2,212.7 180.5,213.1 161.2,213.3C133.1,213.5 126.0,213.7 125.2,214.3C123.8,215.1 121.1,222.4 120.2,227.8C119.8,229.9 119.2,232.9 118.8,234.2C118.4,235.6 117.5,239.4 116.7,242.7C116.0,246.0 114.8,250.8 113.9,253.4C113.1,256.1 112.1,260.2 111.7,262.5C111.3,264.8 110.6,267.8 110.2,269.0C109.6,270.7 109.5,271.6 109.9,272.6C111.0,275.4 111.5,275.5 133.3,275.5C144.3,275.5 154.0,275.5 154.9,275.4C158.6,275.4 158.9,277.5 155.9,281.4C153.7,284.1 152.9,285.2 146.8,293.9C144.9,296.5 141.6,300.7 139.5,303.1C136.1,307.1 134.6,309.0 129.5,316.5C128.5,317.9 126.8,320.2 125.7,321.7C124.6,323.1 122.3,326.2 120.6,328.5C118.9,330.8 116.5,334.0 115.2,335.5C114.0,337.0 112.6,338.9 112.1,339.7C111.6,340.5 109.9,342.8 108.2,344.9C105.1,348.9 100.1,355.6 97.4,359.7C96.5,361.0 95.1,362.9 94.2,363.9C93.4,364.9 92.1,366.6 91.4,367.8C90.1,369.6 87.6,372.9 82.5,379.2C80.1,382.2 73.0,391.8 71.2,394.4C70.5,395.4 69.0,397.6 67.7,399.2C66.5,400.9 64.7,403.5 63.6,405.1L61.8,408.0L42.8,408.0L23.9,408.0L24.2,406.1ZM201.0,368.0C198.5,367.4 199.2,365.9 204.1,360.8C209.6,355.0 235.2,329.6 238.6,326.5C241.7,323.7 242.9,320.7 242.1,317.8C241.7,316.7 240.7,313.2 239.8,310.0C238.9,306.8 237.7,303.0 237.1,301.5C233.3,290.8 230.7,280.9 231.2,278.8C231.7,276.7 233.9,276.4 246.9,276.6L258.5,276.8L259.7,278.0C261.2,279.6 263.6,285.5 265.0,291.0C265.6,293.5 266.5,295.7 267.1,296.4C268.6,297.9 270.7,297.9 271.9,296.2C273.2,294.3 281.7,285.7 286.5,281.4C289.0,279.2 291.6,277.4 292.7,277.0C294.3,276.5 297.5,276.4 306.2,276.7C317.5,277.0 319.0,277.2 319.0,278.7C319.0,279.1 315.1,283.2 310.4,287.8C295.3,302.7 285.3,312.3 282.3,315.1C278.8,318.3 276.5,321.7 276.5,323.5C276.5,324.3 277.2,327.1 278.0,329.8C278.8,332.5 279.7,336.2 280.0,337.9C280.3,339.6 281.3,343.0 282.2,345.4C283.1,347.8 284.1,350.8 284.3,352.0C284.5,353.2 285.3,355.9 286.1,357.9C287.9,362.6 288.3,365.4 287.3,366.8C286.6,367.7 285.8,367.8 274.2,368.0C260.3,368.4 259.3,368.2 257.6,365.3C257.0,364.5 256.1,361.9 255.6,359.8C254.6,355.8 252.8,349.9 252.0,348.5C251.3,347.1 250.1,346.8 248.7,347.5C247.9,347.9 243.5,352.0 239.0,356.6C234.4,361.2 229.6,365.7 228.2,366.6C225.4,368.4 225.5,368.4 212.5,368.0C208.0,367.9 203.8,367.9 203.2,368.1C202.7,368.3 201.7,368.2 201.0,368.0ZM300.6,368.0C297.8,367.6 297.6,366.7 299.5,361.4C300.4,358.9 301.7,355.7 302.3,354.4C302.9,353.1 304.0,350.1 304.6,347.7C305.2,345.2 306.8,340.6 308.1,337.2C309.5,333.9 311.3,328.9 312.2,326.0C313.1,323.1 314.8,318.3 316.0,315.2C317.2,312.2 318.6,308.4 319.1,306.8C319.6,305.1 320.5,302.6 321.1,301.2C321.7,299.9 323.1,296.1 324.3,292.8C327.4,284.5 329.0,280.5 329.6,279.1C330.8,276.8 331.2,276.8 366.5,276.6C384.8,276.5 400.5,276.6 401.4,276.7C402.3,276.9 403.3,277.6 403.8,278.3C404.6,279.4 404.6,279.8 403.8,282.8C402.7,287.0 399.8,292.8 398.4,293.6C397.5,294.1 392.0,294.2 373.9,294.2C351.9,294.2 350.5,294.3 349.6,295.2C348.3,296.3 344.7,303.7 344.2,306.0C344.0,307.0 343.3,309.1 342.6,310.8C341.0,314.7 338.2,322.3 336.7,327.0C336.0,329.1 335.0,331.9 334.4,333.2C333.9,334.6 332.9,337.3 332.3,339.2C331.6,341.2 330.7,343.6 330.3,344.7C329.3,347.0 329.8,348.8 331.6,349.4C332.2,349.7 342.6,349.9 354.7,350.0C367.8,350.0 377.1,350.3 377.6,350.5C378.2,350.9 378.5,351.6 378.5,352.6C378.5,355.1 374.6,365.8 373.2,367.1L371.9,368.2L337.1,368.3C317.9,368.3 301.5,368.2 300.6,368.0ZM387.4,367.6C386.9,367.2 386.5,366.5 386.5,365.9C386.5,364.5 389.0,356.0 390.0,354.0C390.5,353.0 391.6,350.2 392.5,347.8C393.3,345.3 394.3,343.0 394.5,342.7C394.8,342.4 396.2,338.2 397.8,333.4C399.3,328.7 401.2,323.1 402.1,321.0C404.6,314.8 406.8,308.8 407.7,305.4C408.2,303.7 409.1,301.2 409.8,300.0C410.4,298.7 411.4,295.8 412.0,293.5C412.6,291.1 413.7,287.7 414.5,285.8C415.3,283.8 416.2,281.5 416.5,280.7C418.0,276.7 421.1,275.8 432.3,276.4C440.2,276.8 441.5,277.2 441.5,279.1C441.5,280.6 435.6,297.7 434.0,301.0C433.3,302.5 432.4,305.1 432.0,306.8C431.7,308.4 430.7,311.6 429.8,313.8C427.2,319.9 425.0,325.9 424.0,329.2C423.6,330.9 422.8,333.0 422.3,334.0C421.3,335.8 418.0,345.7 418.0,346.7C418.0,347.1 418.5,347.8 419.1,348.3C420.1,349.2 421.3,349.3 442.9,349.4C455.5,349.4 466.0,349.5 466.3,349.5C467.4,349.5 468.5,351.1 468.5,352.6C468.5,353.5 467.8,355.8 466.9,357.7C462.5,367.7 462.6,367.5 461.1,367.8C460.4,367.9 443.7,368.1 424.1,368.2C395.4,368.2 388.2,368.1 387.4,367.6ZM476.6,367.6C475.6,366.5 476.1,362.8 477.7,359.6C478.4,358.3 479.3,355.9 479.8,354.2C480.2,352.6 481.2,350.2 481.8,348.9C482.5,347.6 483.5,344.8 484.1,342.7C484.6,340.5 485.5,337.9 486.0,336.9C486.6,335.9 487.4,333.5 487.9,331.6C488.5,329.7 489.2,327.6 489.5,327.0C489.8,326.3 491.0,323.3 492.1,320.3C494.2,314.5 496.6,308.0 500.0,298.5C501.2,295.3 502.8,290.6 503.7,288.0C505.8,282.0 507.7,278.2 509.2,277.3C510.2,276.6 515.0,276.5 545.6,276.4C579.7,276.3 580.9,276.3 581.9,277.2C583.3,278.4 583.3,280.1 581.8,283.2C581.2,284.6 580.3,287.0 579.8,288.5C578.8,291.6 577.8,292.9 576.0,293.7C575.2,294.0 567.4,294.2 552.0,294.2C524.9,294.3 526.6,293.9 524.5,300.1C523.8,302.1 522.7,304.8 522.1,306.1C521.5,307.3 521.0,308.6 521.0,309.0C521.0,309.4 520.2,311.9 519.2,314.5C516.2,322.4 514.0,328.5 512.3,333.5C511.4,336.1 510.1,339.3 509.5,340.5C508.9,341.6 508.3,343.8 508.1,345.3C507.9,347.5 508.0,348.0 508.9,348.9C510.0,350.0 510.1,350.0 532.3,349.8C558.4,349.6 557.1,349.4 556.1,354.2C555.2,358.7 551.4,367.1 550.0,367.9C549.0,368.4 541.2,368.5 513.1,368.4C482.2,368.3 477.3,368.2 476.6,367.6ZM597.2,368.0C593.4,367.4 585.0,365.0 583.0,364.0C579.6,362.2 576.9,359.0 575.4,355.0C574.2,351.8 574.0,350.5 574.0,346.0C574.0,339.2 576.2,328.0 578.4,323.3C579.3,321.5 580.0,319.7 580.0,319.3C580.0,317.7 588.6,301.8 591.1,298.9C595.4,293.8 602.4,287.1 604.9,285.7C606.2,284.9 607.6,284.0 608.0,283.7C609.1,282.8 617.5,279.2 620.8,278.2C622.1,277.8 626.7,277.1 630.9,276.7C637.6,276.1 639.4,276.1 646.3,276.7C653.8,277.5 654.2,277.6 658.7,279.7C664.1,282.3 667.1,285.2 669.6,290.0C671.2,293.1 671.2,293.5 671.2,298.8C671.2,304.9 670.3,307.6 667.8,309.0C666.4,309.7 666.0,309.8 654.7,309.6C644.9,309.5 644.6,309.4 644.0,304.4C643.4,299.5 642.5,298.3 637.3,295.6C633.7,293.6 631.3,293.6 625.7,295.2C620.5,296.7 619.9,297.0 615.9,300.6C610.3,305.6 607.2,310.6 603.9,320.2C603.4,321.9 602.4,324.1 601.9,325.2C600.7,327.5 599.5,333.6 599.5,337.3C599.4,347.3 605.6,352.0 615.9,349.7C618.1,349.3 620.5,348.5 621.2,348.1C625.0,345.6 627.2,343.7 630.3,340.5C635.3,335.3 635.7,335.1 647.9,335.1C657.3,335.0 658.0,335.1 658.5,336.0C658.8,336.5 659.0,337.4 659.0,337.9C659.0,339.6 651.7,349.8 647.0,354.5C642.2,359.3 633.6,363.8 626.2,365.5C623.5,366.1 619.9,366.9 618.2,367.3C614.7,368.1 600.8,368.6 597.2,368.0ZM686.4,367.5L685.3,366.6L687.6,359.4C688.9,355.5 690.5,350.8 691.2,349.0C694.3,341.4 695.5,338.1 696.0,336.0C696.3,334.8 697.0,332.9 697.5,331.9C698.1,330.9 699.2,327.9 700.0,325.2C700.9,322.5 702.0,319.5 702.5,318.5C703.0,317.5 703.6,315.6 704.0,314.2C704.3,312.9 705.1,310.5 705.8,309.0C709.3,300.7 710.1,298.4 709.5,296.9C708.6,294.9 706.7,294.5 697.5,294.5C687.4,294.5 686.8,294.2 687.1,290.5C687.4,287.4 691.4,278.6 693.0,277.4C694.2,276.6 696.3,276.5 729.8,276.4C764.0,276.3 765.5,276.3 766.5,277.2C767.9,278.5 767.8,280.0 766.0,283.4C765.2,285.0 764.2,287.6 763.8,289.2C763.4,290.9 762.6,292.6 762.1,293.2C760.8,294.4 755.9,294.9 745.5,295.0C739.9,295.0 738.0,295.2 737.1,295.8C735.8,296.7 733.6,301.4 731.8,306.8C730.3,311.5 727.1,320.5 725.3,325.0C724.6,326.8 723.7,329.3 723.3,330.5C722.9,331.7 722.2,333.9 721.6,335.2C719.5,340.5 714.5,354.1 712.7,359.5C709.6,368.6 710.0,368.4 697.3,368.4C688.6,368.4 687.4,368.4 686.4,367.5ZM748.8,367.6C747.7,366.3 748.1,363.4 749.8,360.0C750.4,358.7 751.3,356.4 751.8,354.7C752.2,353.1 753.2,350.2 754.0,348.2C754.8,346.3 756.1,342.6 757.0,340.0C760.8,328.9 761.4,327.2 762.4,325.2C762.9,324.1 763.9,321.7 764.5,319.8C765.1,317.9 765.9,315.7 766.3,315.0C766.6,314.3 767.5,311.8 768.2,309.5C769.4,305.2 772.6,296.2 774.4,291.8C775.0,290.4 776.4,286.8 777.6,283.8C780.9,275.4 777.2,276.2 811.7,276.3C845.8,276.3 844.6,276.2 849.1,280.9C855.3,287.4 855.5,296.2 849.7,305.0C846.8,309.3 840.3,315.2 836.5,317.0C835.2,317.6 833.0,318.8 831.5,319.7C829.2,321.0 828.7,321.6 828.6,322.9C828.5,324.1 828.7,324.6 829.8,325.3C832.0,326.8 834.6,332.9 834.9,337.5C835.1,340.7 834.9,342.4 833.3,348.8C831.3,356.6 828.8,364.5 827.6,366.3C827.2,367.0 826.2,367.7 825.3,368.0C823.3,368.6 803.2,368.6 801.9,368.0C800.6,367.3 800.7,364.6 802.2,361.1C804.2,356.3 806.6,345.6 806.3,343.1C805.6,338.2 802.3,333.8 798.9,333.2C795.1,332.6 793.5,331.7 793.5,330.2C793.5,327.9 797.0,318.2 798.3,317.0C799.1,316.2 800.5,315.8 803.3,315.4C809.9,314.6 814.1,313.1 817.2,310.5C818.8,309.3 820.8,307.1 821.8,305.8C823.2,303.7 823.5,302.9 823.5,300.7C823.5,298.4 823.3,297.9 822.0,296.6C821.1,295.7 819.7,294.9 818.9,294.7C818.0,294.6 813.2,294.5 808.2,294.6C799.4,294.7 799.0,294.8 797.8,296.0C797.1,296.6 796.4,297.6 796.2,298.2C796.0,298.8 795.2,300.9 794.3,303.0C793.4,305.1 792.4,307.9 792.1,309.3C791.8,310.7 791.0,313.1 790.3,314.6C789.6,316.1 788.3,319.5 787.3,322.3C784.6,330.2 778.2,347.6 777.4,349.5C776.9,350.5 776.2,352.7 775.8,354.4C774.6,358.8 771.6,366.0 770.4,367.2C769.5,368.2 768.7,368.3 759.6,368.4C750.2,368.5 749.7,368.5 748.8,367.6ZM872.8,368.2C870.9,367.8 862.3,365.4 859.9,364.7C858.1,364.1 856.8,363.1 854.6,360.8C848.9,354.7 847.9,347.4 851.2,334.6C855.3,318.4 861.5,305.0 868.7,296.6C870.8,294.2 872.5,292.1 872.5,291.9C872.5,291.3 879.2,286.3 882.8,284.1C884.7,283.0 887.8,281.5 889.8,280.7C891.7,280.0 894.4,279.0 895.8,278.5C900.9,276.6 907.5,275.9 916.2,276.2C925.9,276.6 929.9,277.4 935.2,280.0C940.5,282.6 943.7,285.7 945.8,290.5C947.3,293.9 947.5,294.7 947.5,299.1C947.5,303.4 947.2,304.9 945.3,311.9C941.0,327.1 935.1,340.0 929.2,347.2C924.3,353.3 916.0,361.0 914.3,361.0C914.0,361.0 912.6,361.7 911.3,362.5C909.7,363.5 907.1,364.5 903.8,365.2C889.9,368.4 889.4,368.5 881.4,368.4C877.2,368.4 873.3,368.3 872.8,368.2ZM161.4,367.5C160.1,366.7 160.3,362.9 161.8,359.2C162.5,357.6 163.7,354.4 164.5,352.2C165.2,350.1 166.3,347.1 166.9,345.8C167.5,344.4 168.4,341.8 169.0,340.0C172.2,330.6 173.0,328.4 174.0,326.6C174.5,325.5 175.5,322.8 176.1,320.7C176.6,318.5 177.5,316.0 178.0,315.0C178.5,314.0 179.4,311.7 180.0,309.8C180.6,307.8 181.6,305.4 182.1,304.3C183.4,301.8 186.8,292.2 187.8,288.4C189.0,283.8 191.7,278.2 193.2,277.2C194.4,276.4 195.5,276.4 204.4,276.7C212.8,277.0 214.3,277.1 214.9,277.8C215.8,279.1 215.6,280.6 214.2,283.2C213.5,284.5 212.5,287.1 212.0,288.9C210.4,294.6 206.7,305.1 205.6,307.2C205.1,308.4 204.4,310.1 204.0,311.2C203.7,312.4 202.7,314.7 201.9,316.6C201.2,318.4 200.3,321.1 199.9,322.6C199.6,324.0 198.6,326.9 197.7,329.0C196.8,331.1 195.9,333.5 195.7,334.5C195.5,335.5 194.6,337.9 193.7,340.0C192.8,342.1 191.9,344.5 191.7,345.5C191.3,347.5 187.7,357.0 185.4,362.2C182.7,368.3 183.4,368.0 172.0,368.0C166.3,368.0 161.9,367.8 161.4,367.5ZM892.5,349.3C899.0,347.4 904.5,343.1 909.4,336.3C910.3,335.0 911.4,333.1 911.7,332.1C912.1,331.0 913.1,328.8 913.9,327.2C914.7,325.5 915.6,323.3 915.8,322.2C916.0,321.1 916.9,318.6 917.8,316.5C919.7,312.1 920.5,305.7 919.5,302.1C918.4,297.8 912.6,294.3 906.8,294.3C902.9,294.3 896.7,296.7 892.9,299.7C889.0,302.7 885.1,307.5 883.7,311.1C883.1,312.7 882.1,314.8 881.6,315.6C881.0,316.5 880.3,318.3 880.0,319.5C879.7,320.7 878.8,323.0 878.0,324.5C875.5,329.5 874.8,340.2 876.7,343.8C877.8,346.0 881.0,348.9 883.3,349.7C886.1,350.7 887.7,350.7 892.5,349.3ZM374.2,330.6C373.1,330.4 366.4,330.3 359.2,330.3C344.6,330.4 344.5,330.4 344.5,327.0C344.5,324.4 349.0,315.2 350.6,314.7C351.2,314.5 358.9,314.4 367.8,314.4C384.8,314.6 386.0,314.8 386.0,317.1C386.0,318.2 383.8,325.4 382.8,327.5C382.2,328.8 378.4,331.0 377.0,330.9C376.6,330.9 375.4,330.7 374.2,330.6ZM527.2,330.1C523.7,329.8 522.0,329.0 522.0,327.7C522.0,327.3 522.4,326.1 523.0,324.9C523.5,323.7 524.3,321.5 524.7,320.0C525.2,318.2 526.0,316.7 527.0,315.8L528.5,314.3L545.4,314.3C561.1,314.2 562.3,314.3 563.2,315.2C564.4,316.4 563.9,318.9 561.5,324.2C558.5,330.6 559.7,330.2 544.1,330.3C536.8,330.4 529.2,330.2 527.2,330.1ZM180.2,155.1C181.9,154.0 192.2,150.4 197.5,149.0C199.3,148.5 202.8,147.5 205.2,146.8C207.7,146.1 212.3,145.2 215.5,144.8C220.4,144.1 233.8,143.0 236.7,143.0C237.2,143.0 238.2,142.3 239.0,141.5L240.5,140.1L240.5,109.3L240.5,78.6L239.2,77.6C238.3,76.8 236.9,76.5 233.1,76.3C220.7,75.6 204.6,73.0 199.8,70.9C198.4,70.3 195.3,69.3 192.9,68.7C190.5,68.0 187.6,67.1 186.6,66.5C183.8,65.1 177.0,63.4 175.4,63.8C174.6,63.9 173.4,64.8 172.7,65.6C170.6,68.2 162.4,75.5 159.5,77.4C153.7,81.3 150.6,83.2 147.5,84.6C145.7,85.4 143.7,86.5 143.0,87.0C142.3,87.5 140.7,88.2 139.5,88.5C138.3,88.8 136.5,89.6 135.5,90.2C134.5,90.8 132.6,91.6 131.2,91.9C129.9,92.3 126.8,93.4 124.5,94.5C122.2,95.6 119.0,96.7 117.6,97.0C116.1,97.3 113.2,98.2 111.1,99.0C109.0,99.8 105.1,100.9 102.5,101.5C95.1,103.2 94.8,103.7 100.4,104.8C104.1,105.5 126.3,105.7 140.8,105.1C148.7,104.8 148.8,104.7 150.7,103.2C156.5,98.7 157.6,98.0 159.3,97.5C164.9,96.0 169.1,98.0 173.1,104.2C175.6,108.1 175.7,110.2 173.2,114.3C170.0,119.7 166.4,122.5 162.6,122.5C159.7,122.5 155.0,120.2 152.0,117.3C150.5,115.8 148.7,114.5 148.1,114.3C147.0,113.9 117.5,113.3 107.0,113.3C100.4,113.4 96.9,114.1 97.1,115.4C97.2,115.8 98.2,116.5 99.3,116.9C100.4,117.3 102.6,118.1 104.2,118.8C105.9,119.4 109.4,120.4 112.0,121.0C114.6,121.5 117.9,122.4 119.2,123.0C120.6,123.6 123.5,124.7 125.8,125.5C136.6,129.3 139.5,130.4 140.8,131.4C141.6,131.9 143.4,132.7 144.8,133.2C146.1,133.6 148.4,134.8 149.7,135.7C151.1,136.7 152.5,137.5 152.8,137.5C153.1,137.5 154.2,138.1 155.0,138.9C155.9,139.6 157.8,141.0 159.3,142.0C164.1,145.2 167.3,147.9 170.5,151.3C172.2,153.2 174.1,155.0 174.7,155.4C176.3,156.2 178.4,156.1 180.2,155.1ZM288.8,142.4C292.1,141.5 294.4,138.6 296.3,133.0C296.8,131.5 297.9,128.7 298.8,126.8C299.7,124.8 300.5,123.0 300.5,122.6C300.5,122.2 301.2,120.3 302.0,118.3C302.8,116.4 303.7,113.4 304.0,111.8C304.3,110.1 305.3,105.8 306.2,102.2C308.0,95.3 309.4,83.5 308.8,80.4C308.6,79.5 308.0,78.2 307.4,77.7C306.5,76.8 305.1,76.7 282.0,76.6L257.6,76.4L256.2,77.7L254.8,78.9L254.9,109.0C255.0,129.5 255.3,139.5 255.6,140.4C256.8,142.8 257.7,143.0 272.8,143.0C281.4,143.0 287.5,142.8 288.8,142.4Z"/></svg></a>
+<a class="l" href="#who" data-t="aboutNav"></a><a class="l" href="#services" data-t="servicesNav"></a><a class="l" href="#portfolio" data-t="portfolioNav"></a><a class="l" href="#contact" data-t="contactNav"></a>
+<button class="btn" id="mode" type="button" aria-label="Light / dark">☀</button><button class="btn" id="lang" type="button"></button></nav>
+<header class="hero" id="top"><h1 id="h1"></h1><p data-t="hp1"></p><p data-t="hp2"></p>
+<div class="row"><a class="btn w" href="#contact" data-t="start"></a><a class="btn" href="#portfolio" data-t="b2"></a></div><p class="tag" data-t="tag"></p>
+<div class="stats" id="stats"></div></header>
+<div class="grow" id="grow"><div class="pin"><div class="frame" id="frame"></div></div></div>
+<main>
+<section class="s about" id="who">
+<div><h2 data-t="aboutH"></h2><p class="big" id="words"></p><div class="vm"><div><b data-t="vis"></b><span data-t="visP"></span></div><div><b data-t="mis"></b><span data-t="misP"></span></div></div></div>
+<div class="brand" id="brand" role="img" aria-label="PixelElectro logo"><span class="ring"></span><span class="ring"></span><div class="tile" id="tile"><svg viewBox="0 0 952 408"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--l1)"/><stop offset="1" style="stop-color:var(--l2)"/></linearGradient></defs><path id="lp" fill="url(#lg)" fill-rule="evenodd" d="M24.2,406.1C24.3,405.0 25.1,402.3 25.7,400.0C26.4,397.6 27.5,393.7 28.0,391.2C28.6,388.8 29.6,384.9 30.2,382.8C30.9,380.6 31.8,376.4 32.3,373.5C32.8,370.2 33.6,367.2 34.5,365.5C35.2,364.0 36.0,361.7 36.2,360.5C36.6,357.8 39.0,347.4 41.3,337.8C42.3,333.9 43.5,328.9 44.0,326.8C44.5,324.6 45.5,321.2 46.2,319.2C46.9,317.3 47.8,313.7 48.2,311.1C48.6,308.6 49.7,304.4 50.5,301.9C51.3,299.3 52.3,295.4 52.7,293.2C53.1,291.1 54.1,287.4 54.7,285.1C56.3,279.8 56.3,278.0 54.8,276.2L53.6,274.8L31.7,274.8C11.8,274.8 9.6,274.7 8.2,273.9C6.1,272.8 5.8,271.5 6.7,268.6C7.1,267.3 7.7,264.8 8.0,263.0C8.3,261.2 9.2,257.8 10.0,255.5C10.8,253.2 11.9,248.6 12.5,245.5C13.0,242.3 13.8,238.8 14.3,237.8C14.7,236.7 15.5,233.5 16.1,230.5C16.6,227.6 17.5,223.9 18.0,222.2C18.5,220.6 19.5,216.8 20.2,213.9C20.9,211.0 22.0,207.4 22.5,205.9C23.1,204.4 23.8,201.9 24.1,200.2C24.3,198.6 25.1,195.4 25.8,193.1C26.5,190.9 27.6,186.3 28.3,182.9C28.9,179.5 29.9,175.3 30.5,173.5C31.0,171.7 31.8,168.3 32.2,165.9C32.6,163.6 33.5,160.3 34.0,158.7C34.6,157.1 35.6,153.2 36.3,150.0C37.0,146.9 38.0,143.3 38.5,142.0C39.0,140.7 39.7,137.9 40.0,135.7C40.3,133.5 41.1,130.0 41.8,128.0C42.4,125.9 43.4,122.0 44.0,119.2C44.5,116.5 45.5,112.7 46.2,110.8C46.9,108.8 47.7,105.8 48.0,104.1C48.3,102.3 49.3,98.5 50.2,95.6C51.1,92.6 52.0,89.2 52.2,87.9C52.4,86.5 53.0,84.2 53.5,82.7C54.1,81.1 55.1,77.1 55.8,73.8C56.5,70.5 57.6,66.0 58.2,63.8C58.9,61.5 59.6,58.9 59.8,57.8C60.0,56.6 61.6,50.0 63.4,43.0C65.2,36.0 67.3,27.4 68.1,24.0C69.4,18.2 71.4,11.2 72.6,7.9C72.9,7.2 73.5,6.4 73.9,6.3C75.0,5.8 247.9,5.8 255.4,6.3C262.8,6.7 281.7,9.7 285.1,11.0C286.5,11.6 289.2,12.4 291.0,12.8C292.8,13.2 295.1,14.2 296.2,14.9C297.3,15.6 299.3,16.8 300.5,17.5C307.5,21.3 315.7,28.1 318.8,32.6C319.6,33.8 320.8,35.5 321.6,36.5C322.3,37.5 323.3,39.1 323.7,40.2C324.2,41.2 325.2,43.0 326.0,44.1C326.8,45.2 327.7,47.3 328.0,48.8C328.3,50.3 329.1,53.2 329.8,55.1C332.5,62.9 332.7,79.2 330.3,91.2C329.6,94.8 328.6,99.8 328.2,102.2C327.8,104.7 326.8,108.8 326.0,111.2C325.2,113.7 324.2,117.1 323.8,118.8C323.3,120.4 322.4,123.1 321.8,124.8C321.1,126.4 320.1,129.1 319.6,130.8C318.1,135.2 315.0,142.6 314.2,143.5C313.8,144.0 312.8,145.8 311.9,147.5C311.1,149.3 310.0,151.2 309.6,151.7C309.1,152.2 308.3,153.3 307.8,154.2C306.4,156.5 302.8,161.1 299.7,164.8C298.3,166.4 296.6,168.6 295.9,169.6C293.4,173.4 274.1,189.4 268.2,192.6C267.1,193.2 265.5,194.2 264.6,194.9C263.8,195.5 262.0,196.4 260.7,196.8C259.3,197.2 257.4,198.1 256.4,198.7C255.4,199.4 253.3,200.3 251.7,200.8C250.1,201.2 247.8,202.2 246.7,202.8C245.6,203.4 242.6,204.5 240.0,205.2C237.4,205.9 234.1,206.9 232.8,207.5C229.4,208.8 210.8,211.9 202.7,212.5C199.2,212.7 180.5,213.1 161.2,213.3C133.1,213.5 126.0,213.7 125.2,214.3C123.8,215.1 121.1,222.4 120.2,227.8C119.8,229.9 119.2,232.9 118.8,234.2C118.4,235.6 117.5,239.4 116.7,242.7C116.0,246.0 114.8,250.8 113.9,253.4C113.1,256.1 112.1,260.2 111.7,262.5C111.3,264.8 110.6,267.8 110.2,269.0C109.6,270.7 109.5,271.6 109.9,272.6C111.0,275.4 111.5,275.5 133.3,275.5C144.3,275.5 154.0,275.5 154.9,275.4C158.6,275.4 158.9,277.5 155.9,281.4C153.7,284.1 152.9,285.2 146.8,293.9C144.9,296.5 141.6,300.7 139.5,303.1C136.1,307.1 134.6,309.0 129.5,316.5C128.5,317.9 126.8,320.2 125.7,321.7C124.6,323.1 122.3,326.2 120.6,328.5C118.9,330.8 116.5,334.0 115.2,335.5C114.0,337.0 112.6,338.9 112.1,339.7C111.6,340.5 109.9,342.8 108.2,344.9C105.1,348.9 100.1,355.6 97.4,359.7C96.5,361.0 95.1,362.9 94.2,363.9C93.4,364.9 92.1,366.6 91.4,367.8C90.1,369.6 87.6,372.9 82.5,379.2C80.1,382.2 73.0,391.8 71.2,394.4C70.5,395.4 69.0,397.6 67.7,399.2C66.5,400.9 64.7,403.5 63.6,405.1L61.8,408.0L42.8,408.0L23.9,408.0L24.2,406.1ZM201.0,368.0C198.5,367.4 199.2,365.9 204.1,360.8C209.6,355.0 235.2,329.6 238.6,326.5C241.7,323.7 242.9,320.7 242.1,317.8C241.7,316.7 240.7,313.2 239.8,310.0C238.9,306.8 237.7,303.0 237.1,301.5C233.3,290.8 230.7,280.9 231.2,278.8C231.7,276.7 233.9,276.4 246.9,276.6L258.5,276.8L259.7,278.0C261.2,279.6 263.6,285.5 265.0,291.0C265.6,293.5 266.5,295.7 267.1,296.4C268.6,297.9 270.7,297.9 271.9,296.2C273.2,294.3 281.7,285.7 286.5,281.4C289.0,279.2 291.6,277.4 292.7,277.0C294.3,276.5 297.5,276.4 306.2,276.7C317.5,277.0 319.0,277.2 319.0,278.7C319.0,279.1 315.1,283.2 310.4,287.8C295.3,302.7 285.3,312.3 282.3,315.1C278.8,318.3 276.5,321.7 276.5,323.5C276.5,324.3 277.2,327.1 278.0,329.8C278.8,332.5 279.7,336.2 280.0,337.9C280.3,339.6 281.3,343.0 282.2,345.4C283.1,347.8 284.1,350.8 284.3,352.0C284.5,353.2 285.3,355.9 286.1,357.9C287.9,362.6 288.3,365.4 287.3,366.8C286.6,367.7 285.8,367.8 274.2,368.0C260.3,368.4 259.3,368.2 257.6,365.3C257.0,364.5 256.1,361.9 255.6,359.8C254.6,355.8 252.8,349.9 252.0,348.5C251.3,347.1 250.1,346.8 248.7,347.5C247.9,347.9 243.5,352.0 239.0,356.6C234.4,361.2 229.6,365.7 228.2,366.6C225.4,368.4 225.5,368.4 212.5,368.0C208.0,367.9 203.8,367.9 203.2,368.1C202.7,368.3 201.7,368.2 201.0,368.0ZM300.6,368.0C297.8,367.6 297.6,366.7 299.5,361.4C300.4,358.9 301.7,355.7 302.3,354.4C302.9,353.1 304.0,350.1 304.6,347.7C305.2,345.2 306.8,340.6 308.1,337.2C309.5,333.9 311.3,328.9 312.2,326.0C313.1,323.1 314.8,318.3 316.0,315.2C317.2,312.2 318.6,308.4 319.1,306.8C319.6,305.1 320.5,302.6 321.1,301.2C321.7,299.9 323.1,296.1 324.3,292.8C327.4,284.5 329.0,280.5 329.6,279.1C330.8,276.8 331.2,276.8 366.5,276.6C384.8,276.5 400.5,276.6 401.4,276.7C402.3,276.9 403.3,277.6 403.8,278.3C404.6,279.4 404.6,279.8 403.8,282.8C402.7,287.0 399.8,292.8 398.4,293.6C397.5,294.1 392.0,294.2 373.9,294.2C351.9,294.2 350.5,294.3 349.6,295.2C348.3,296.3 344.7,303.7 344.2,306.0C344.0,307.0 343.3,309.1 342.6,310.8C341.0,314.7 338.2,322.3 336.7,327.0C336.0,329.1 335.0,331.9 334.4,333.2C333.9,334.6 332.9,337.3 332.3,339.2C331.6,341.2 330.7,343.6 330.3,344.7C329.3,347.0 329.8,348.8 331.6,349.4C332.2,349.7 342.6,349.9 354.7,350.0C367.8,350.0 377.1,350.3 377.6,350.5C378.2,350.9 378.5,351.6 378.5,352.6C378.5,355.1 374.6,365.8 373.2,367.1L371.9,368.2L337.1,368.3C317.9,368.3 301.5,368.2 300.6,368.0ZM387.4,367.6C386.9,367.2 386.5,366.5 386.5,365.9C386.5,364.5 389.0,356.0 390.0,354.0C390.5,353.0 391.6,350.2 392.5,347.8C393.3,345.3 394.3,343.0 394.5,342.7C394.8,342.4 396.2,338.2 397.8,333.4C399.3,328.7 401.2,323.1 402.1,321.0C404.6,314.8 406.8,308.8 407.7,305.4C408.2,303.7 409.1,301.2 409.8,300.0C410.4,298.7 411.4,295.8 412.0,293.5C412.6,291.1 413.7,287.7 414.5,285.8C415.3,283.8 416.2,281.5 416.5,280.7C418.0,276.7 421.1,275.8 432.3,276.4C440.2,276.8 441.5,277.2 441.5,279.1C441.5,280.6 435.6,297.7 434.0,301.0C433.3,302.5 432.4,305.1 432.0,306.8C431.7,308.4 430.7,311.6 429.8,313.8C427.2,319.9 425.0,325.9 424.0,329.2C423.6,330.9 422.8,333.0 422.3,334.0C421.3,335.8 418.0,345.7 418.0,346.7C418.0,347.1 418.5,347.8 419.1,348.3C420.1,349.2 421.3,349.3 442.9,349.4C455.5,349.4 466.0,349.5 466.3,349.5C467.4,349.5 468.5,351.1 468.5,352.6C468.5,353.5 467.8,355.8 466.9,357.7C462.5,367.7 462.6,367.5 461.1,367.8C460.4,367.9 443.7,368.1 424.1,368.2C395.4,368.2 388.2,368.1 387.4,367.6ZM476.6,367.6C475.6,366.5 476.1,362.8 477.7,359.6C478.4,358.3 479.3,355.9 479.8,354.2C480.2,352.6 481.2,350.2 481.8,348.9C482.5,347.6 483.5,344.8 484.1,342.7C484.6,340.5 485.5,337.9 486.0,336.9C486.6,335.9 487.4,333.5 487.9,331.6C488.5,329.7 489.2,327.6 489.5,327.0C489.8,326.3 491.0,323.3 492.1,320.3C494.2,314.5 496.6,308.0 500.0,298.5C501.2,295.3 502.8,290.6 503.7,288.0C505.8,282.0 507.7,278.2 509.2,277.3C510.2,276.6 515.0,276.5 545.6,276.4C579.7,276.3 580.9,276.3 581.9,277.2C583.3,278.4 583.3,280.1 581.8,283.2C581.2,284.6 580.3,287.0 579.8,288.5C578.8,291.6 577.8,292.9 576.0,293.7C575.2,294.0 567.4,294.2 552.0,294.2C524.9,294.3 526.6,293.9 524.5,300.1C523.8,302.1 522.7,304.8 522.1,306.1C521.5,307.3 521.0,308.6 521.0,309.0C521.0,309.4 520.2,311.9 519.2,314.5C516.2,322.4 514.0,328.5 512.3,333.5C511.4,336.1 510.1,339.3 509.5,340.5C508.9,341.6 508.3,343.8 508.1,345.3C507.9,347.5 508.0,348.0 508.9,348.9C510.0,350.0 510.1,350.0 532.3,349.8C558.4,349.6 557.1,349.4 556.1,354.2C555.2,358.7 551.4,367.1 550.0,367.9C549.0,368.4 541.2,368.5 513.1,368.4C482.2,368.3 477.3,368.2 476.6,367.6ZM597.2,368.0C593.4,367.4 585.0,365.0 583.0,364.0C579.6,362.2 576.9,359.0 575.4,355.0C574.2,351.8 574.0,350.5 574.0,346.0C574.0,339.2 576.2,328.0 578.4,323.3C579.3,321.5 580.0,319.7 580.0,319.3C580.0,317.7 588.6,301.8 591.1,298.9C595.4,293.8 602.4,287.1 604.9,285.7C606.2,284.9 607.6,284.0 608.0,283.7C609.1,282.8 617.5,279.2 620.8,278.2C622.1,277.8 626.7,277.1 630.9,276.7C637.6,276.1 639.4,276.1 646.3,276.7C653.8,277.5 654.2,277.6 658.7,279.7C664.1,282.3 667.1,285.2 669.6,290.0C671.2,293.1 671.2,293.5 671.2,298.8C671.2,304.9 670.3,307.6 667.8,309.0C666.4,309.7 666.0,309.8 654.7,309.6C644.9,309.5 644.6,309.4 644.0,304.4C643.4,299.5 642.5,298.3 637.3,295.6C633.7,293.6 631.3,293.6 625.7,295.2C620.5,296.7 619.9,297.0 615.9,300.6C610.3,305.6 607.2,310.6 603.9,320.2C603.4,321.9 602.4,324.1 601.9,325.2C600.7,327.5 599.5,333.6 599.5,337.3C599.4,347.3 605.6,352.0 615.9,349.7C618.1,349.3 620.5,348.5 621.2,348.1C625.0,345.6 627.2,343.7 630.3,340.5C635.3,335.3 635.7,335.1 647.9,335.1C657.3,335.0 658.0,335.1 658.5,336.0C658.8,336.5 659.0,337.4 659.0,337.9C659.0,339.6 651.7,349.8 647.0,354.5C642.2,359.3 633.6,363.8 626.2,365.5C623.5,366.1 619.9,366.9 618.2,367.3C614.7,368.1 600.8,368.6 597.2,368.0ZM686.4,367.5L685.3,366.6L687.6,359.4C688.9,355.5 690.5,350.8 691.2,349.0C694.3,341.4 695.5,338.1 696.0,336.0C696.3,334.8 697.0,332.9 697.5,331.9C698.1,330.9 699.2,327.9 700.0,325.2C700.9,322.5 702.0,319.5 702.5,318.5C703.0,317.5 703.6,315.6 704.0,314.2C704.3,312.9 705.1,310.5 705.8,309.0C709.3,300.7 710.1,298.4 709.5,296.9C708.6,294.9 706.7,294.5 697.5,294.5C687.4,294.5 686.8,294.2 687.1,290.5C687.4,287.4 691.4,278.6 693.0,277.4C694.2,276.6 696.3,276.5 729.8,276.4C764.0,276.3 765.5,276.3 766.5,277.2C767.9,278.5 767.8,280.0 766.0,283.4C765.2,285.0 764.2,287.6 763.8,289.2C763.4,290.9 762.6,292.6 762.1,293.2C760.8,294.4 755.9,294.9 745.5,295.0C739.9,295.0 738.0,295.2 737.1,295.8C735.8,296.7 733.6,301.4 731.8,306.8C730.3,311.5 727.1,320.5 725.3,325.0C724.6,326.8 723.7,329.3 723.3,330.5C722.9,331.7 722.2,333.9 721.6,335.2C719.5,340.5 714.5,354.1 712.7,359.5C709.6,368.6 710.0,368.4 697.3,368.4C688.6,368.4 687.4,368.4 686.4,367.5ZM748.8,367.6C747.7,366.3 748.1,363.4 749.8,360.0C750.4,358.7 751.3,356.4 751.8,354.7C752.2,353.1 753.2,350.2 754.0,348.2C754.8,346.3 756.1,342.6 757.0,340.0C760.8,328.9 761.4,327.2 762.4,325.2C762.9,324.1 763.9,321.7 764.5,319.8C765.1,317.9 765.9,315.7 766.3,315.0C766.6,314.3 767.5,311.8 768.2,309.5C769.4,305.2 772.6,296.2 774.4,291.8C775.0,290.4 776.4,286.8 777.6,283.8C780.9,275.4 777.2,276.2 811.7,276.3C845.8,276.3 844.6,276.2 849.1,280.9C855.3,287.4 855.5,296.2 849.7,305.0C846.8,309.3 840.3,315.2 836.5,317.0C835.2,317.6 833.0,318.8 831.5,319.7C829.2,321.0 828.7,321.6 828.6,322.9C828.5,324.1 828.7,324.6 829.8,325.3C832.0,326.8 834.6,332.9 834.9,337.5C835.1,340.7 834.9,342.4 833.3,348.8C831.3,356.6 828.8,364.5 827.6,366.3C827.2,367.0 826.2,367.7 825.3,368.0C823.3,368.6 803.2,368.6 801.9,368.0C800.6,367.3 800.7,364.6 802.2,361.1C804.2,356.3 806.6,345.6 806.3,343.1C805.6,338.2 802.3,333.8 798.9,333.2C795.1,332.6 793.5,331.7 793.5,330.2C793.5,327.9 797.0,318.2 798.3,317.0C799.1,316.2 800.5,315.8 803.3,315.4C809.9,314.6 814.1,313.1 817.2,310.5C818.8,309.3 820.8,307.1 821.8,305.8C823.2,303.7 823.5,302.9 823.5,300.7C823.5,298.4 823.3,297.9 822.0,296.6C821.1,295.7 819.7,294.9 818.9,294.7C818.0,294.6 813.2,294.5 808.2,294.6C799.4,294.7 799.0,294.8 797.8,296.0C797.1,296.6 796.4,297.6 796.2,298.2C796.0,298.8 795.2,300.9 794.3,303.0C793.4,305.1 792.4,307.9 792.1,309.3C791.8,310.7 791.0,313.1 790.3,314.6C789.6,316.1 788.3,319.5 787.3,322.3C784.6,330.2 778.2,347.6 777.4,349.5C776.9,350.5 776.2,352.7 775.8,354.4C774.6,358.8 771.6,366.0 770.4,367.2C769.5,368.2 768.7,368.3 759.6,368.4C750.2,368.5 749.7,368.5 748.8,367.6ZM872.8,368.2C870.9,367.8 862.3,365.4 859.9,364.7C858.1,364.1 856.8,363.1 854.6,360.8C848.9,354.7 847.9,347.4 851.2,334.6C855.3,318.4 861.5,305.0 868.7,296.6C870.8,294.2 872.5,292.1 872.5,291.9C872.5,291.3 879.2,286.3 882.8,284.1C884.7,283.0 887.8,281.5 889.8,280.7C891.7,280.0 894.4,279.0 895.8,278.5C900.9,276.6 907.5,275.9 916.2,276.2C925.9,276.6 929.9,277.4 935.2,280.0C940.5,282.6 943.7,285.7 945.8,290.5C947.3,293.9 947.5,294.7 947.5,299.1C947.5,303.4 947.2,304.9 945.3,311.9C941.0,327.1 935.1,340.0 929.2,347.2C924.3,353.3 916.0,361.0 914.3,361.0C914.0,361.0 912.6,361.7 911.3,362.5C909.7,363.5 907.1,364.5 903.8,365.2C889.9,368.4 889.4,368.5 881.4,368.4C877.2,368.4 873.3,368.3 872.8,368.2ZM161.4,367.5C160.1,366.7 160.3,362.9 161.8,359.2C162.5,357.6 163.7,354.4 164.5,352.2C165.2,350.1 166.3,347.1 166.9,345.8C167.5,344.4 168.4,341.8 169.0,340.0C172.2,330.6 173.0,328.4 174.0,326.6C174.5,325.5 175.5,322.8 176.1,320.7C176.6,318.5 177.5,316.0 178.0,315.0C178.5,314.0 179.4,311.7 180.0,309.8C180.6,307.8 181.6,305.4 182.1,304.3C183.4,301.8 186.8,292.2 187.8,288.4C189.0,283.8 191.7,278.2 193.2,277.2C194.4,276.4 195.5,276.4 204.4,276.7C212.8,277.0 214.3,277.1 214.9,277.8C215.8,279.1 215.6,280.6 214.2,283.2C213.5,284.5 212.5,287.1 212.0,288.9C210.4,294.6 206.7,305.1 205.6,307.2C205.1,308.4 204.4,310.1 204.0,311.2C203.7,312.4 202.7,314.7 201.9,316.6C201.2,318.4 200.3,321.1 199.9,322.6C199.6,324.0 198.6,326.9 197.7,329.0C196.8,331.1 195.9,333.5 195.7,334.5C195.5,335.5 194.6,337.9 193.7,340.0C192.8,342.1 191.9,344.5 191.7,345.5C191.3,347.5 187.7,357.0 185.4,362.2C182.7,368.3 183.4,368.0 172.0,368.0C166.3,368.0 161.9,367.8 161.4,367.5ZM892.5,349.3C899.0,347.4 904.5,343.1 909.4,336.3C910.3,335.0 911.4,333.1 911.7,332.1C912.1,331.0 913.1,328.8 913.9,327.2C914.7,325.5 915.6,323.3 915.8,322.2C916.0,321.1 916.9,318.6 917.8,316.5C919.7,312.1 920.5,305.7 919.5,302.1C918.4,297.8 912.6,294.3 906.8,294.3C902.9,294.3 896.7,296.7 892.9,299.7C889.0,302.7 885.1,307.5 883.7,311.1C883.1,312.7 882.1,314.8 881.6,315.6C881.0,316.5 880.3,318.3 880.0,319.5C879.7,320.7 878.8,323.0 878.0,324.5C875.5,329.5 874.8,340.2 876.7,343.8C877.8,346.0 881.0,348.9 883.3,349.7C886.1,350.7 887.7,350.7 892.5,349.3ZM374.2,330.6C373.1,330.4 366.4,330.3 359.2,330.3C344.6,330.4 344.5,330.4 344.5,327.0C344.5,324.4 349.0,315.2 350.6,314.7C351.2,314.5 358.9,314.4 367.8,314.4C384.8,314.6 386.0,314.8 386.0,317.1C386.0,318.2 383.8,325.4 382.8,327.5C382.2,328.8 378.4,331.0 377.0,330.9C376.6,330.9 375.4,330.7 374.2,330.6ZM527.2,330.1C523.7,329.8 522.0,329.0 522.0,327.7C522.0,327.3 522.4,326.1 523.0,324.9C523.5,323.7 524.3,321.5 524.7,320.0C525.2,318.2 526.0,316.7 527.0,315.8L528.5,314.3L545.4,314.3C561.1,314.2 562.3,314.3 563.2,315.2C564.4,316.4 563.9,318.9 561.5,324.2C558.5,330.6 559.7,330.2 544.1,330.3C536.8,330.4 529.2,330.2 527.2,330.1ZM180.2,155.1C181.9,154.0 192.2,150.4 197.5,149.0C199.3,148.5 202.8,147.5 205.2,146.8C207.7,146.1 212.3,145.2 215.5,144.8C220.4,144.1 233.8,143.0 236.7,143.0C237.2,143.0 238.2,142.3 239.0,141.5L240.5,140.1L240.5,109.3L240.5,78.6L239.2,77.6C238.3,76.8 236.9,76.5 233.1,76.3C220.7,75.6 204.6,73.0 199.8,70.9C198.4,70.3 195.3,69.3 192.9,68.7C190.5,68.0 187.6,67.1 186.6,66.5C183.8,65.1 177.0,63.4 175.4,63.8C174.6,63.9 173.4,64.8 172.7,65.6C170.6,68.2 162.4,75.5 159.5,77.4C153.7,81.3 150.6,83.2 147.5,84.6C145.7,85.4 143.7,86.5 143.0,87.0C142.3,87.5 140.7,88.2 139.5,88.5C138.3,88.8 136.5,89.6 135.5,90.2C134.5,90.8 132.6,91.6 131.2,91.9C129.9,92.3 126.8,93.4 124.5,94.5C122.2,95.6 119.0,96.7 117.6,97.0C116.1,97.3 113.2,98.2 111.1,99.0C109.0,99.8 105.1,100.9 102.5,101.5C95.1,103.2 94.8,103.7 100.4,104.8C104.1,105.5 126.3,105.7 140.8,105.1C148.7,104.8 148.8,104.7 150.7,103.2C156.5,98.7 157.6,98.0 159.3,97.5C164.9,96.0 169.1,98.0 173.1,104.2C175.6,108.1 175.7,110.2 173.2,114.3C170.0,119.7 166.4,122.5 162.6,122.5C159.7,122.5 155.0,120.2 152.0,117.3C150.5,115.8 148.7,114.5 148.1,114.3C147.0,113.9 117.5,113.3 107.0,113.3C100.4,113.4 96.9,114.1 97.1,115.4C97.2,115.8 98.2,116.5 99.3,116.9C100.4,117.3 102.6,118.1 104.2,118.8C105.9,119.4 109.4,120.4 112.0,121.0C114.6,121.5 117.9,122.4 119.2,123.0C120.6,123.6 123.5,124.7 125.8,125.5C136.6,129.3 139.5,130.4 140.8,131.4C141.6,131.9 143.4,132.7 144.8,133.2C146.1,133.6 148.4,134.8 149.7,135.7C151.1,136.7 152.5,137.5 152.8,137.5C153.1,137.5 154.2,138.1 155.0,138.9C155.9,139.6 157.8,141.0 159.3,142.0C164.1,145.2 167.3,147.9 170.5,151.3C172.2,153.2 174.1,155.0 174.7,155.4C176.3,156.2 178.4,156.1 180.2,155.1ZM288.8,142.4C292.1,141.5 294.4,138.6 296.3,133.0C296.8,131.5 297.9,128.7 298.8,126.8C299.7,124.8 300.5,123.0 300.5,122.6C300.5,122.2 301.2,120.3 302.0,118.3C302.8,116.4 303.7,113.4 304.0,111.8C304.3,110.1 305.3,105.8 306.2,102.2C308.0,95.3 309.4,83.5 308.8,80.4C308.6,79.5 308.0,78.2 307.4,77.7C306.5,76.8 305.1,76.7 282.0,76.6L257.6,76.4L256.2,77.7L254.8,78.9L254.9,109.0C255.0,129.5 255.3,139.5 255.6,140.4C256.8,142.8 257.7,143.0 272.8,143.0C281.4,143.0 287.5,142.8 288.8,142.4Z"/></svg><small>FOR ADVERTISING</small></div>
+</section>
+<section class="s dark" id="services"><h2 data-t="svcH" style="max-width:18ch"></h2><div class="exp" id="exp"></div></section>
+<section class="s" id="portfolio"><h2 data-t="pfH"></h2><p class="lead" data-t="pfP"></p><div class="chips" id="filters"></div><div class="cases" id="cases"></div><div id="vids" hidden style="margin-top:110px"><h2 data-t="vidH"></h2><div class="vgrid" id="vgrid"></div></div><div class="row" style="margin-top:110px"><button class="btn d" id="all" type="button" data-t="all"></button></div></section>
+<section class="hs" id="hs"><div class="pin"><h2 data-t="procH"></h2><div class="track" id="track"></div></div></section>
+<div class="mosaic" aria-hidden="true"></div>
+<section class="s dark"><h2 data-t="whyH" style="max-width:22ch"></h2><p class="lead" data-t="whyP"></p><div class="why" id="whyg"></div></section>
+<section class="s"><h2 data-t="cliH"></h2><p class="lead" data-t="cliP"></p><div class="ribbon"><div class="marq"><div id="marq"></div></div></div></section>
+<section class="s dark" id="tes" hidden><h2 data-t="tesH" style="max-width:22ch"></h2><p class="lead" data-t="tesP"></p><div class="why" id="tesg"></div></section>
+<section class="s two"><h2 data-t="faqH"></h2><div id="faq"></div></section>
+<section class="s contact" id="contact"><p class="eyebrow" data-t="ctK"></p><h2 data-t="ctH"></h2><p class="lead" data-t="ctP"></p><div id="social"></div><button type="button" class="sendm" id="sendm" hidden data-t="sendMsg"></button></section>
+</main>
+<footer><div class="cols"><div><b>PIXELELECTRO – FOR ADVERTISING</b><p data-t="tag"></p><p data-t="footP" style="max-width:44ch"></p></div>
+<div><b data-t="quick"></b><ul><li><a href="#top" data-t="home"></a></li><li><a href="#who" data-t="aboutNav"></a></li><li><a href="#services" data-t="servicesNav"></a></li><li><a href="#portfolio" data-t="portfolioNav"></a></li><li><a href="#contact" data-t="contactNav"></a></li></ul><ul id="pgl"></ul></div></div>
+<div class="letters" role="img" aria-label="PIXELELECTRO"></div><div class="grab"><span data-t="grab"></span><button class="btn" id="tidy" type="button" data-t="tidy"></button></div><p class="copy" data-t="rights"></p></footer>
+<dialog id="cdlg" class="cform" aria-label="Contact"><h3 data-t="sendMsg"></h3><form id="cf"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label><span data-t="fName"></span><input name="name" required maxlength="120" autocomplete="name"></label><label><span data-t="fMail"></span><input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+<label><span data-t="fTel"></span><input name="phone" maxlength="40" autocomplete="tel"></label><label><span data-t="fCo"></span><input name="company" maxlength="120"></label>
+<label><span data-t="fSvc"></span><select name="service" id="cfs"></select></label><label><span data-t="fMsg"></span><textarea name="details" required maxlength="4000"></textarea></label>
+<div class="msg" id="cmsg" aria-live="polite"></div><div class="acts"><button type="button" class="btn" id="cx" data-t="closeB"></button><button class="btn w" id="cs" data-t="send"></button></div></form></dialog>
+<dialog id="dlg" class="viewer" aria-label="Project viewer"><div class="vcard"><img id="vimg" alt=""><div class="vbar"><button type="button" id="vprev" data-t="prev"></button><span id="vt"></span><button type="button" id="vnext" data-t="next"></button><button type="button" id="dx" data-t="closeB"></button></div><div class="vlinks" id="vlinks"></div></div></dialog>
+<script src="config.js"></script><script>(function(){var D={c1:"#0a86c2",c2:"#474b9f",c3:"#3cc8ff"};window.CC={};window.CR={};function rgb(h){return parseInt(h.slice(1,3),16)+","+parseInt(h.slice(3,5),16)+","+parseInt(h.slice(5,7),16)}window.peColors=function(c){var r=document.documentElement.style;["c1","c2","c3"].forEach(function(k){var v=c&&typeof c[k]=="string"&&/^#[0-9a-f]{6}$/i.test(c[k])?c[k]:D[k];CC[k]=v;CR[k]=rgb(v);r.setProperty("--"+k,v);r.setProperty("--"+k+"r",CR[k])})};try{peColors(JSON.parse(localStorage.getItem("pe-colors")||"null"))}catch(e){peColors()}})()</script><script>'use strict';
+/* Site Builder renderer. Shared by the dashboard editor, the website and /s/:slug pages.
+   Builds DOM only from validated fields (textContent, no innerHTML), so layouts cannot inject markup. */
+(function (g) {
+  const ICONS = {"stroke":{"home":"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10","star":"M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z","heart":"M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z","mail":"M3 5h18v14H3zM3 7l9 7 9-7","phone":"M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z","pin":"M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0zM12 13a3 3 0 100-6 3 3 0 000 6z","clock":"M12 22a10 10 0 100-20 10 10 0 000 20zM12 6v6l4 2","check":"M20 6L9 17l-5-5","arrow-right":"M5 12h14M12 5l7 7-7 7","arrow-left":"M19 12H5M12 19l-7-7 7-7","arrow-up":"M12 19V5M5 12l7-7 7 7","arrow-down":"M12 5v14M19 12l-7 7-7-7","play":"M5 3l14 9-14 9z","camera":"M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2zM12 17a4 4 0 100-8 4 4 0 000 8z","image":"M3 3h18v18H3zM8.5 10a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM21 15l-5-5L5 21","film":"M2 2h20v20H2zM7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5","pen":"M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z","layers":"M12 2l10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5","code":"M16 18l6-6-6-6M8 6l-6 6 6 6","monitor":"M2 3h20v14H2zM8 21h8M12 17v4","smartphone":"M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zM12 18h.01","globe":"M12 22a10 10 0 100-20 10 10 0 000 20zM2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z","users":"M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8","user":"M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z","zap":"M13 2L3 14h9l-1 8 10-12h-9z","award":"M12 15a7 7 0 100-14 7 7 0 000 14zM8.2 13.9L7 23l5-3 5 3-1.2-9.1","target":"M12 22a10 10 0 100-20 10 10 0 000 20zM12 18a6 6 0 100-12 6 6 0 000 12zM12 14a2 2 0 100-4 2 2 0 000 4z","bar-chart":"M12 20V10M18 20V4M6 20v-4","megaphone":"M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1zM15 8a5 5 0 010 8M18 5a9 9 0 010 14","shopping-bag":"M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0","rocket":"M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 00-2.9-.1zM12 15l-3-3a22 22 0 012-3.9A12.9 12.9 0 0122 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 01-4 2zM9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5","sparkles":"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z","lightbulb":"M9 18h6M10 22h4M15 14c1-1 2-2.5 2-4.5a5 5 0 00-10 0c0 2 1 3.5 2 4.5.8.8 1 1.500 1 2.500h4c0-1 .2-1.700 1-2.500z","shield":"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z","chat":"M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z","menu":"M3 6h18M3 12h18M3 18h18","plus":"M12 5v14M5 12h14","search":"M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.3-4.3","download":"M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3","link":"M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7","calendar":"M3 4h18v18H3zM16 2v4M8 2v4M3 10h18","gift":"M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"},"fill":{"whatsapp":"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z","facebook":"M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z","instagram":"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077","tiktok":"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z","youtube":"M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"}};
+  const NS = 'http://www.w3.org/2000/svg';
+  const okSrc = (u, api) => { u = String(u || ''); if (/^\/uploads\/[\w\/.%-]+$/.test(u)) return (api || '') + u; return /^https:\/\/[\w.-]+\/[^\s"'<>]*$/i.test(u) ? u : ''; };
+  const okLink = u => { u = String(u || ''); return /^(https?:\/\/[^\s"'<>]+|mailto:[^\s"'<>]+|tel:[+\d\s-]+|#[\w-]*|\/[\w\/.?=&#%-]*)$/i.test(u) ? u : ''; };
+  const px = n => (Math.round(n * 100) / 100) + 'px';
+  /* automatic phone arrangement used until an element has its own "m" values */
+  function autoM(sec, MW, safe) {
+    const out = {}, iw = MW - safe * 2, list = sec.els.filter(e => !e.hide), cl = [];
+    list.slice().sort((a, b) => a.x - b.x).forEach(e => { const c = cl.find(c => Math.min(c.r, e.x + e.w) - Math.max(c.l, e.x) > .5 * Math.min(c.r - c.l, e.w)); if (c) { c.els.push(e); c.l = Math.min(c.l, e.x); c.r = Math.max(c.r, e.x + e.w); c.y = Math.min(c.y, e.y); } else cl.push({ els: [e], l: e.x, r: e.x + e.w, y: e.y }); });
+    cl.sort((a, b) => a.y - b.y || a.l - b.l); let y = 24;
+    cl.forEach(c => c.els.sort((a, b) => a.y - b.y).forEach(e => { const k = Math.min(1, iw / Math.max(1, e.w)); let w = e.w * k, h = e.h * k, fs; const txt = e.t === 'heading' || e.t === 'text';
+      if (e.t === 'icon' || e.t === 'button' && e.w < 260) { w = Math.min(e.w, iw); h = e.h; }
+      if (txt || e.t === 'button') fs = Math.max(14, Math.round(e.fs * Math.max(.5, k)));
+      if (txt) { const s = (e.text.ar || '').length > (e.text.en || '').length ? e.text.ar : e.text.en; let lines = 0; String(s || '').split('\n').forEach(p => { lines += Math.max(1, Math.ceil(p.length * fs * .5 / w)); }); h = Math.max(fs * (e.lh || 1.3), Math.round(lines * fs * (e.lh || 1.3))); }
+      out[e.id] = { x: Math.round((MW - w) / 2), y: Math.round(y), w: Math.round(w), h: Math.round(h), ...(fs ? { fs } : {}) }; y += h + 18; }));
+    return { map: out, h: Math.max(80, Math.round(y + 6)) };
+  }
+  const eff = (e, sec, o) => { if (!o.mobile) return e; const a = autoM(sec, o.mw || 390, o.msafe == null ? 20 : o.msafe).map[e.id] || {}; return { ...e, ...a, ...(e.m || {}), hide: e.m && e.m.hide != null ? e.m.hide : e.hide, ...(e.m && e.m.hide ? { hide: true } : {}) }; };
+  const secH = (sec, o) => o.mobile ? (sec.mh || autoM(sec, o.mw || 390, o.msafe == null ? 20 : o.msafe).h) : sec.h;
+  function svgIcon(e) {
+    const s = document.createElementNS(NS, 'svg'), fill = ICONS.fill[e.icon], d = fill || ICONS.stroke[e.icon] || ICONS.stroke.star;
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', '100%'); s.setAttribute('height', '100%'); s.setAttribute('aria-hidden', 'true');
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d);
+    if (fill) p.setAttribute('fill', 'currentColor'); else { s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', e.sw || 1.8); s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); }
+    s.append(p); return s;
+  }
+  function fillCss(e) { return e.bg2 ? `linear-gradient(${e.ga || 135}deg,${e.bg},${e.bg2})` : (e.bg || 'transparent'); }
+  /* one element; o = { mobile, lang, api, edit, sec } */
+  function node(el0, o) {
+    const e = eff(el0, o.sec, o), L = o.lang === 'ar' ? 'ar' : 'en', tx = (e.text && (e.text[L] || e.text.en || e.text.ar)) || '';
+    let n, tag = 'div', href = '';
+    if (e.t === 'button') { href = okLink(e.link); tag = href && !o.edit ? 'a' : 'div'; }
+    n = document.createElement(tag); n.className = 'peb-e peb-' + e.t; n.dataset.id = e.id;
+    const st = n.style; st.position = 'absolute'; st.left = px(e.x); st.top = px(e.y); st.width = px(e.w); st.height = px(e.h); st.boxSizing = 'border-box';
+    if (e.r) st.transform = `rotate(${e.r}deg)`; if (e.o < 1) st.opacity = e.o; if (e.hide) { if (o.edit) { st.opacity = .25; } else st.display = 'none'; }
+    if (e.t === 'heading' || e.t === 'text') {
+      st.fontSize = px(e.fs); st.fontWeight = e.fw; st.color = e.color; st.textAlign = e.align; st.lineHeight = e.lh; st.letterSpacing = px(e.ls); st.whiteSpace = 'pre-wrap'; st.overflowWrap = 'anywhere'; st.margin = 0; n.dir = L === 'ar' ? 'rtl' : 'ltr';
+      if (e.align === 'left' && L === 'ar') st.textAlign = 'right'; else if (e.align === 'right' && L === 'ar') st.textAlign = 'left';
+      n.textContent = tx; if (e.t === 'heading') { n.setAttribute('role', 'heading'); n.setAttribute('aria-level', '2'); }
+    } else if (e.t === 'image') {
+      const u = okSrc(e.src, o.api); st.borderRadius = px(e.radius); st.overflow = 'hidden'; st.background = u ? 'transparent' : 'rgba(128,128,128,.18)';
+      if (u) { const im = document.createElement('img'); im.src = u; im.alt = tx; im.loading = 'lazy'; im.draggable = false; im.style.cssText = `width:100%;height:100%;object-fit:${e.fit};display:block`; n.append(im); } else if (o.edit) n.textContent = '🖼';
+      if (o.edit && !u) { st.display = 'grid'; st.placeItems = 'center'; st.fontSize = '32px'; }
+    } else if (e.t === 'video') {
+      const u = okSrc(e.src, o.api); st.borderRadius = px(e.radius); st.overflow = 'hidden'; st.background = '#000';
+      if (u) { const v = document.createElement('video'); v.src = o.edit ? u + '#t=0.1' : u; v.muted = true; v.playsInline = true; v.preload = o.edit ? 'metadata' : 'auto'; v.draggable = false; v.style.cssText = `width:100%;height:100%;object-fit:${e.fit};display:block;pointer-events:${o.edit ? 'none' : 'auto'}`;
+        if (!o.edit) { v.loop = !!e.loop; v.controls = !!e.ctrl; if (e.auto) { v.autoplay = true; } } n.append(v); }
+    } else if (e.t === 'icon') { st.color = e.color; n.append(svgIcon(e)); }
+    else if (e.t === 'button') {
+      st.display = 'flex'; st.alignItems = 'center'; st.justifyContent = 'center'; st.background = fillCss(e); st.color = e.color; st.fontSize = px(e.fs); st.fontWeight = e.fw; st.borderRadius = px(e.radius); st.textDecoration = 'none'; st.cursor = 'pointer'; st.textAlign = 'center'; st.letterSpacing = px(e.ls); st.lineHeight = 1.2;
+      if (e.bw) st.border = `${e.bw}px solid ${e.bc}`; n.dir = L === 'ar' ? 'rtl' : 'ltr'; n.textContent = tx;
+      if (tag === 'a') { n.href = href; if (/^https?:/i.test(href)) { n.target = '_blank'; n.rel = 'noopener'; } }
+    } else if (e.t === 'shape') { st.background = fillCss(e); st.borderRadius = px(e.radius); if (e.bw) st.border = `${e.bw}px solid ${e.bc}`; if (e.link && !o.edit && okLink(e.link)) { st.cursor = 'pointer'; n.onclick = () => { location.href = okLink(e.link); }; } }
+    if (!o.edit && e.anim && e.anim !== 'none') { n.dataset.anim = e.anim; n.classList.add('peb-a'); }
+    return n;
+  }
+  /* section background layers (colour, gradient, image, video) + overlay */
+  function bgLayers(sec, o) {
+    const b = sec.bg || {}, box = document.createElement('div'); box.className = 'peb-bg'; box.style.cssText = 'position:absolute;inset:0;overflow:hidden;pointer-events:none';
+    if (b.type === 'gradient') box.style.background = `linear-gradient(${b.angle || 135}deg,${b.color},${b.c2})`; else box.style.background = b.color || '#fff';
+    const u = okSrc(b.src, o.api);
+    if (b.type === 'image' && u) { const d = document.createElement('div'); d.style.cssText = `position:absolute;inset:0;background:url("${u.replace(/["\\()\s]/g, encodeURIComponent)}") center/cover no-repeat`; box.append(d); }
+    if (b.type === 'video' && u) { const v = document.createElement('video'); v.src = o.edit ? u + '#t=0.1' : u; v.muted = true; v.playsInline = true; v.preload = o.edit ? 'metadata' : 'auto'; v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover'; if (!o.edit) { v.loop = true; v.autoplay = true; } box.append(v); }
+    if (b.oo > 0) { const ov = document.createElement('div'); ov.style.cssText = `position:absolute;inset:0;background:${b.overlay};opacity:${b.oo}`; box.append(ov); }
+    return box;
+  }
+  const CSS = '.peb-a{opacity:0;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.peb-a[data-anim=up]{transform:translateY(40px)}.peb-a[data-anim=down]{transform:translateY(-40px)}.peb-a[data-anim=left]{transform:translateX(-50px)}.peb-a[data-anim=right]{transform:translateX(50px)}.peb-a[data-anim=zoom]{transform:scale(.85)}.peb-a.peb-in{opacity:1!important;transform:none!important}@media(prefers-reduced-motion:reduce){.peb-a{opacity:1!important;transform:none!important;transition:none}}';
+  /* a whole page that fits its container: phone artboard below 700px, otherwise the 1440 desktop artboard */
+  function page(doc, o) {
+    o = o || {}; if (!document.getElementById('peb-css')) { const s = document.createElement('style'); s.id = 'peb-css'; s.textContent = CSS; document.head.append(s); }
+    const root = document.createElement('div'); root.className = 'peb-page'; root.style.cssText = `position:relative;width:100%;overflow:hidden;background:${/^#[0-9a-f]{3,8}$/i.test(doc.bg) ? doc.bg : '#fff'}`;
+    const W = 1440, MW = 390; let io = null, mode = null;
+    function build() {
+      const vw = root.clientWidth || innerWidth, mobile = vw < 700; const oo = { ...o, mobile, mw: MW, msafe: doc.msafe, edit: false };
+      const s = mobile ? Math.min(vw / MW, 1.8) : Math.min(vw / W, 1), cw = (mobile ? MW : W) * s;
+      if (mode === (mobile ? 'm' : 'd') && root._s === s) return; mode = mobile ? 'm' : 'd'; root._s = s; if (io) io.disconnect(); root.replaceChildren();
+      doc.sections.forEach(sec => { const h = secH(sec, oo), w = document.createElement('section'); w.className = 'peb-sec'; w.style.cssText = `position:relative;width:100%;height:${px(h * s)};overflow:hidden`; w.append(bgLayers(sec, oo));
+        const c = document.createElement('div'); c.style.cssText = `position:absolute;top:0;left:50%;width:${px(mobile ? MW : W)};height:${px(h)};margin-left:${px(-(mobile ? MW : W) / 2 * s)};transform:scale(${s});transform-origin:0 0`;
+        sec.els.forEach(e => { const n = node(e, { ...oo, sec }); if (!(eff(e, sec, oo).hide)) c.append(n); }); w.append(c); root.append(w); });
+      if ('IntersectionObserver' in window) { io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('peb-in'); io.unobserve(x.target); } }), { threshold: .15 }); root.querySelectorAll('.peb-a').forEach(n => io.observe(n)); } else root.querySelectorAll('.peb-a').forEach(n => n.classList.add('peb-in'));
+      root.querySelectorAll('video[autoplay]').forEach(v => v.play && v.play().catch(() => { }));
+    }
+    new ResizeObserver(build).observe(root); build(); return root;
+  }
+  g.PEB = { ICONS, okSrc, okLink, autoM, eff, secH, node, bgLayers, page, px };
+})(window);
+</script><script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+/* ---------- حركة السكرول والتفاعل (مشتركة) ---------- */
+const FX={ru:0};
+(function(){
+const quiet=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const bar=document.createElement("div");bar.id="prog";document.body.appendChild(bar);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+FX.reveal=sel=>{if(quiet)return;document.querySelectorAll(sel).forEach((el,i)=>{if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add("rv");el.style.transitionDelay=(i%4)*70+"ms";io.observe(el);el.addEventListener("transitionend",()=>{el.classList.remove("rv","in");el.style.transitionDelay=""},{once:true})})};
+const mos=document.querySelector(".mosaic");
+if(mos){const rows=[["shine-1","derwas-9","swiss-3","renee-3","hayawi-5","enerdose-1","eagle-6","qainan-3"],["derwas-6","shine-4","flower-1","swiss-2","fastcars-2","hayawi-1","lb-2","derwas-11"],["swiss-5","renee-4","haneen-1","shine-12","derwas-4","mora-1","qainan-4","shine-8"]];
+  mos.innerHTML=rows.map(r=>"<div>"+r.concat(r).map(k=>`<i style="background-image:url(img/${k}.webp)"></i>`).join("")+"</div>").join("")}
+const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max?scrollY/max:0})`;
+  if(mos&&!quiet){const r=mos.getBoundingClientRect(),p=(innerHeight-r.top)/(innerHeight+r.height);
+    [...mos.children].forEach((row,i)=>{const d=i%2?-1:1;row.style.transform=`translateX(${-row.scrollWidth/4+d*(p-.5)*700}px)`})}};
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
+/* حروف تتسحب */
+const box=document.querySelector(".letters");
+if(box){const C=[[CC.c1,"#fff"],["#edf1f6","#070b1c"],[CC.c2,"#fff"],[CC.c3,"#070b1c"]];
+  [..."PIXELELECTRO"].forEach((ch,i)=>{const s=document.createElement("span"),b=document.createElement("b"),rot=((i*37)%11-5);
+    b.textContent=ch;s.style.setProperty("--c",C[i%4][0]);s.style.setProperty("--t",C[i%4][1]);s.appendChild(b);box.appendChild(s);
+    let x=0,y=0,sx,sy;s.style.transform=`rotate(${rot}deg)`;
+    s.onpointerdown=e=>{s.classList.remove("back");s.setPointerCapture(e.pointerId);sx=e.clientX-x;sy=e.clientY-y};
+    s.onpointermove=e=>{if(!s.hasPointerCapture(e.pointerId))return;x=e.clientX-sx;y=e.clientY-sy;s.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg) scale(1.08)`};
+    s.tidy=()=>{x=y=0;s.classList.add("back");s.style.transform=`rotate(0deg)`}});
+  document.querySelector("#tidy").onclick=()=>[...box.children].forEach(s=>s.tidy())}
+})();
+</script>
+<script>
+const T={ // [English, العربية]
+sendMsg:["Or send us a message","أو ابعتلنا رسالة"],fSvc:["Service you need","الخدمة المطلوبة"],fMsg:["Project details","تفاصيل المشروع"],vidH:["Our Videos","فيديوهاتنا"],
+home:["Home","الرئيسية"],prev:["Previous","السابق"],next:["Next","التالي"],closeB:["Close","إغلاق"],visit:["Visit website","زيارة الموقع"],store:["Visit store","زيارة المتجر"],items:["items","عنصر"],live:["Live site","موقع شغال"],aboutNav:["About Us","من نحن"],servicesNav:["Services","خدماتنا"],portfolioNav:["Portfolio","أعمالنا"],contactNav:["Contact Us","تواصل معنا"],start:["Start Your Project","ابدأ مشروعك الآن"],
+h1:["We Turn Your Ideas Into Digital Experiences That Make a Difference.","نحوّل أفكارك إلى تجارب رقمية تصنع الفرق."],
+hp1:["At PixelElectro, we combine creativity, technology, and marketing strategies to help your brand build a powerful digital presence.","في PixelElectro، نجمع بين الإبداع والتكنولوجيا والاستراتيجيات التسويقية لنساعد علامتك التجارية على بناء حضور رقمي قوي ومميز."],
+hp2:["From design and content creation to digital marketing, advertising, and website development, we provide everything your business needs under one roof.","من التصميم وصناعة المحتوى إلى التسويق والإعلانات وتطوير المواقع والمتاجر الإلكترونية، نقدم لك كل ما تحتاجه في مكان واحد."],
+b1:["Explore Our Services","اكتشف خدماتنا"],b2:["View Our Work","شاهد أعمالنا"],tag:["We Create. We Innovate. We Electrify.","نبدع، نبتكر، ونصنع التأثير."],
+workH:["Ideas Turned Into Creative Work & Results.","أفكار تحولت إلى أعمال ونتائج."],workP:["Point at a name to find it. Open it to see the work.","أشر على الاسم لتجده، وافتحه لتشاهد العمل."],
+aboutH:["More Than an Advertising Agency. Your Partner in Digital Success.","أكثر من مجرد شركة إعلانات.. نحن شريكك في النجاح الرقمي."],
+words:["PixelElectro is a creative, marketing, and technology agency dedicated to transforming ideas into complete digital experiences that help brands stand out and grow. We believe that digital success starts with a powerful idea and comes to life through creativity, strategy, and professional execution.","PixelElectro شركة متخصصة في تقديم الحلول الإبداعية والتسويقية والتكنولوجية، نعمل على تحويل الأفكار إلى مشاريع رقمية متكاملة تساعد العلامات التجارية على التميز والنمو. نؤمن أن النجاح الرقمي يبدأ بفكرة قوية، ويتحقق من خلال الإبداع والتخطيط والتنفيذ الاحترافي."],
+vis:["Our Vision","رؤيتنا"],visP:["To become a leading partner in creative and digital experiences, helping shape the future of brands.","أن نصبح شريكًا رائدًا في صناعة التجارب الرقمية والإبداعية، ونساهم في تطوير مستقبل العلامات التجارية."],
+mis:["Our Mission","رسالتنا"],misP:["To deliver innovative solutions that combine design, marketing, and technology to create real value for our clients.","تقديم حلول مبتكرة تجمع بين التصميم والتسويق والتكنولوجيا، لتحقيق قيمة حقيقية لعملائنا."],
+svcH:["Everything Your Brand Needs. All in One Place.","كل ما تحتاجه علامتك التجارية في مكان واحد."],
+pfH:["Our Portfolio","أعمالنا"],pfP:["Explore our creative, marketing, and technology projects and discover how we transform ideas into unique digital experiences.","اكتشف مجموعة من مشاريعنا الإبداعية والتسويقية والتكنولوجية، وشاهد كيف نحول الأفكار إلى تجارب رقمية مميزة."],
+all:["Explore All Projects","استكشف جميع الأعمال"],
+empty:["We are preparing these projects for the site. Ask us for samples through the form below.","نجهز أعمال هذا القسم للعرض. اطلب نماذج منها من خلال النموذج بالأسفل."],
+whyH:["Creative Thinking. Future-Driven Technology.","إبداع يفكر خارج الصندوق، وتكنولوجيا تصنع المستقبل."],whyP:["We don't just provide individual services. We build integrated solutions that help your brand achieve its goals.","نحن لا نقدم خدمات منفصلة فقط، بل نبني حلولًا متكاملة تساعد علامتك التجارية على تحقيق أهدافها."],
+procH:["From Idea to Impact. Our Journey With You.","من الفكرة إلى التأثير.. رحلتنا معك."],
+cliH:["Brands We're Proud to Work With.","شركاء نجاح نفتخر بالعمل معهم."],cliP:["We believe that great achievements come from successful partnerships. We're proud of the brands that have chosen PixelElectro as their digital partner.","نؤمن أن أفضل الإنجازات تأتي من التعاون الناجح، ونفخر بثقة العلامات التجارية التي اختارت PixelElectro شريكًا لها في رحلتها الرقمية."],
+tesH:["Our Clients' Trust Is Our Greatest Achievement.","ثقة عملائنا هي أكبر إنجازاتنا."],tesP:["We value our clients' experiences and always strive to deliver results that exceed their expectations.","نعتز بتجارب عملائنا ونسعى دائمًا لتقديم تجربة تتجاوز توقعاتهم."],
+faqH:["Frequently Asked Questions","الأسئلة الشائعة"],
+ctK:["Let's Connect","تواصل معنا"],ctH:["Have an Idea? Let's Turn It Into Reality.","لديك فكرة؟ دعنا نحولها إلى واقع."],ctP:["Whether you're launching a new business or looking to grow your brand, we're here to turn your vision into a powerful digital experience.","سواء كنت تبدأ مشروعًا جديدًا أو ترغب في تطوير علامتك التجارية، نحن هنا لمساعدتك في تحويل رؤيتك إلى تجربة رقمية مميزة."],
+fName:["Full Name","الاسم الكامل"],fCo:["Company or Brand Name","اسم الشركة أو البراند"],fMail:["Email Address","البريد الإلكتروني"],fTel:["Phone Number","رقم الهاتف"],fSvc:["Required Service","الخدمة المطلوبة"],fMsg:["Project Details","تفاصيل المشروع"],
+send:["Start Your Project","ابدأ مشروعك الآن"],ready:["Your brief is ready but not sent yet. Copy it and send it to our team.","طلبك جاهز ولم يُرسل بعد. انسخه وأرسله لفريقنا."],copyB:["Copy brief","انسخ الطلب"],copied:["Copied","تم النسخ"],edit:["Edit details","تعديل البيانات"],
+grab:["Grab a letter and drag it anywhere.","امسك أي حرف واسحبه."],tidy:["Tidy up","رتّب الحروف"],
+footP:["We create digital experiences that help your brand grow and stand out.","نقدم تجارب رقمية متكاملة تساعد علامتك التجارية على النمو والتميز."],quick:["Quick Links","روابط الموقع"],rights:["© 2026 PixelElectro. All Rights Reserved.","© 2026 PixelElectro. جميع الحقوق محفوظة."]};
+
+// key, name, arabic name, count, sector, description, categories
+const P=[
+["shine","Shine","Shine",14,["Hair care","العناية بالشعر"],["Product campaigns, offers and seasonal social posts.","حملات منتجات وعروض وتصميمات مواسم للسوشيال ميديا."],["g","c"]],
+["derwas","Derwas Café","درواس كافيه",12,["Café","كافيه"],["A social media menu of drinks, desserts and match nights.","تصميمات سوشيال للمشروبات والحلويات ومواعيد المباريات."],["g","c"]],
+["enerdose","Enerdose","انيردوز",7,["Energy drink","مشروب طاقة"],["Visual identity carried onto cans, packs and a van.","هوية بصرية مطبقة على العبوات والتغليف والسيارات."],["g"]],
+["lb","LB4ALL","LB4ALL",4,["Fashion brands","أزياء"],["Identity, outdoor advertising, stationery and website design.","هوية وإعلانات خارجية ومطبوعات وتصميم موقع."],["g","w"]],
+["swiss","Swiss","Swiss",10,["Training courses","دورات تدريبية"],["A course campaign series with one consistent look.","سلسلة إعلانات دورات بشكل موحد."],["g","c"]],
+["renee","Renée","رينيه",5,["Cosmetics","تجميل"],["Social media ads for a filler line.","إعلانات سوشيال لمنتجات الفيلر."],["g","c"]],
+["hayawi","Hayawi Lab","مختبر حيوي",6,["Medical laboratory","مختبر طبي"],["Health packages, offers and occasion posts.","باقات تحاليل وعروض وتهنئة المناسبات."],["g","c"]],
+["qainan","Qainan","قينان",5,["Contracting","مقاولات"],["Project showcases and service posts.","عرض المشاريع والخدمات."],["g"]],
+["eagle","Eagle Architecture","نسر المعمار",7,["Architecture","معمار ومقاولات"],["Company profile booklet.","بروفايل تعريفي مطبوع."],["g"]],
+["haneen","Qasr Al Haneen","قصر الحنين",5,["Contracting","مقاولات"],["Company profile design.","تصميم بروفايل الشركة."],["g"]],
+["fastcars","Fast Cars","Fast Cars",4,["Car detailing","العناية بالسيارات"],["Service brochure and price layout.","بروشور الخدمات والأسعار."],["g"]],
+["flower","Flower","فلاور",3,["Women's shoes","أحذية حريمي"],["Logo and packaging.","لوجو وتغليف."],["g"]],
+["mora","Mora Electric","مورا إلكتريك",3,["Lighting","إضاءة وكهرباء"],["Arabic lettering logo with a lamp in its negative space.","لوجو بخط عربي يدمج شكل اللمبة."],["g"]],
+["omrany","Omrany Pharmacy","صيدلية العمراني",1,["Pharmacy","صيدلية"],["Logo built from a capsule.","لوجو مستوحى من الكبسولة."],["g"]]];
+
+const SV=[
+[["Creative Design","الإبداع والتصميم"],["We create powerful visual identities and creative designs that reflect your brand personality and capture your audience's attention.","نصنع هويات بصرية وتصميمات إبداعية تعكس شخصية علامتك التجارية وتجذب جمهورك المستهدف."],[["Graphic Design","تصميم الجرافيك"],["Social Media Design","تصميمات السوشيال ميديا"],["Brand Identity","تصميم الهوية البصرية"],["Advertising Design","تصميم الإعلانات"]],["mora-1","flower-1","enerdose-1"]],
+[["Motion & Production","الإنتاج المرئي والموشن جرافيك"],["We transform ideas into professional visual experiences through photography, video production, and advanced 2D and 3D motion graphics.","نحول الأفكار إلى تجارب بصرية احترافية من خلال التصوير والإنتاج المرئي والموشن جرافيك ثنائي وثلاثي الأبعاد."],[["2D Motion Graphics","موشن جرافيك 2D"],["3D Motion Graphics","موشن جرافيك 3D"],["Professional Photography","التصوير الاحترافي"],["Video Production","الإنتاج المرئي"],["Video Editing & Montage","المونتاج وتحرير الفيديو"]],["derwas-12","fastcars-2","derwas-9"]],
+[["Digital Marketing","التسويق الرقمي"],["We help your brand reach the right audience through strategic digital marketing and performance-driven advertising campaigns.","نساعد علامتك التجارية على الوصول إلى الجمهور المناسب من خلال استراتيجيات تسويقية وحملات إعلانية مدروسة."],[["Paid Advertising","الإعلانات الممولة"],["Media Buying","شراء المساحات الإعلانية"],["Marketing Strategy","الاستراتيجيات التسويقية"],["Social Media Management","إدارة السوشيال ميديا"],["Marketing Campaigns","الحملات التسويقية"]],["hayawi-6","shine-5","swiss-1"]],
+[["Content Creation","صناعة المحتوى"],["We create engaging content that captures attention, communicates your message, and builds strong connections between your brand and its audience.","نصنع محتوى إبداعيًا يجذب الانتباه، ويوصل رسالتك، ويبني علاقة قوية بين علامتك التجارية وجمهورها."],[["Content Writing","كتابة المحتوى"],["Creative Copywriting","كتابة الإعلانات"],["Content Strategy","استراتيجيات المحتوى"],["Social Media Content","صناعة محتوى السوشيال ميديا"],["Scriptwriting & Storytelling","كتابة السيناريوهات"]],["hayawi-1","shine-10","derwas-5"]],
+[["Web & AI Solutions","الحلول البرمجية والذكاء الاصطناعي"],["We deliver advanced digital solutions combining programming, design, and artificial intelligence to build modern digital experiences.","نقدم حلولًا رقمية متطورة تجمع بين البرمجة والتصميم وتقنيات الذكاء الاصطناعي لبناء تجارب رقمية عصرية."],[["Website Design & Development","تصميم وتطوير المواقع"],["Web Development","برمجة المواقع"],["E-commerce Development","تصميم المتاجر الإلكترونية"],["AI-Powered Website Creation","إنشاء المواقع بالذكاء الاصطناعي"],["AI-Powered E-commerce Stores","إنشاء المتاجر بالذكاء الاصطناعي"],["AI Video Production","إنتاج فيديوهات الذكاء الاصطناعي"],["AI Creative Solutions","حلول إبداعية بالذكاء الاصطناعي"]],["lb-4","swiss-5","swiss-4"]]];
+const CATS=[["all",["All Projects","جميع الأعمال"]],["g",["Graphic Design","تصميم الجرافيك"]],["m",["Motion Graphics","الموشن جرافيك"]],["v",["Photography & Video Production","التصوير والإنتاج المرئي"]],["c",["Advertising Campaigns","الحملات الإعلانية"]],["w",["Websites & E-commerce","المواقع والمتاجر الإلكترونية"]],["a",["AI Projects","مشاريع الذكاء الاصطناعي"]]];
+const WHY=[[["All-in-One Solutions","حلول متكاملة"],["Everything your brand needs in one place.","جميع احتياجاتك الرقمية والإبداعية في مكان واحد."]],[["Creative Thinking","تفكير إبداعي"],["Innovative ideas that make your brand stand out.","أفكار مبتكرة تساعد علامتك على التميز."]],[["Modern Technology","تكنولوجيا حديثة"],["Advanced tools and technologies.","استخدام أدوات وتقنيات متطورة."]],[["Quality Execution","جودة التنفيذ"],["Attention to detail at every stage.","اهتمام بالتفاصيل في كل مرحلة."]],[["Strategic Planning","تخطيط استراتيجي"],["Solutions built around clear objectives.","حلول مبنية على أهداف واضحة."]],[["Long-Term Partnership","شراكة مستمرة"],["We care about your brand's continuous growth.","نهتم بنجاح مشروعك على المدى الطويل."]]];
+const PR=[[["Discovery","فهم المشروع"],["We understand your business, goals, and needs.","نتعرف على نشاطك التجاري وأهدافك واحتياجاتك."]],[["Strategy","التخطيط والاستراتيجية"],["We identify the right solutions and create a clear action plan.","نحدد أفضل الحلول ونضع خطة تنفيذ مناسبة."]],[["Creation","الإبداع والتنفيذ"],["We transform your ideas into designs, content, and digital solutions.","نحول أفكارك إلى تصميمات ومحتوى وحلول رقمية."]],[["Launch","الإطلاق"],["We prepare and launch your project professionally.","نجهز المشروع ونطلقه بأفضل صورة ممكنة."]],[["Growth","التطوير والنمو"],["We monitor performance and identify opportunities for improvement.","نتابع الأداء ونبحث عن فرص التحسين والتطوير."]]];
+const FAQ=[[["What services does PixelElectro offer?","ما الخدمات التي تقدمها PixelElectro؟"],["We offer graphic design, video production, digital marketing, content creation, web development, and AI-powered solutions.","نقدم مجموعة متكاملة من خدمات التصميم والإنتاج المرئي والتسويق وصناعة المحتوى وتطوير المواقع وحلول الذكاء الاصطناعي."]],[["Can I combine multiple services?","هل يمكن الجمع بين أكثر من خدمة؟"],["Absolutely. You can combine several services into one integrated project.","بالتأكيد، يمكنك الاستفادة من أكثر من خدمة ضمن مشروع واحد متكامل."]],[["Do you work with startups?","هل تتعاملون مع الشركات الناشئة؟"],["Yes, we work with startups, brands, and established businesses.","نعم، نعمل مع الشركات الناشئة والبراندات والشركات القائمة."]],[["Do you provide paid advertising services?","هل تقدمون خدمات الإعلانات الممولة؟"],["Yes, we offer digital marketing and advertising campaign management.","نعم، نقدم خدمات إدارة الحملات الإعلانية والتسويق الرقمي."]],[["Can you build an e-commerce store?","هل يمكنكم تصميم متجر إلكتروني؟"],["Yes, we design and develop websites and complete e-commerce stores.","نعم، نقدم خدمات تصميم وتطوير المواقع والمتاجر الإلكترونية."]],[["How can I get started?","كيف يمكنني البدء؟"],["Simply contact us and share your project details. Our team will help you find the right solutions.","يمكنك التواصل معنا وإرسال تفاصيل مشروعك، وسيساعدك فريقنا في تحديد الحلول المناسبة."]]];
+
+let LAY=[],PCOUNT=6,CL=P.map(p=>({b:p[0],logo:"logos/"+p[0]+".webp",n:[p[1],p[2]]})),TES=[],VID=[],PGS=[],CMS=false;
+const $=s=>document.querySelector(s), img=k=>`img/${k}.webp`;
+let L=0,filter="all",showAll=false,words=[];const picked=new Set();
+const clamp=v=>Math.max(0,Math.min(1,v));
+const pimgs=p=>p[7]&&p[7].imgs&&p[7].imgs.length?p[7].imgs:Array.from({length:p[3]},(_,i)=>img(p[0]+"-"+(i+1))),plinks=p=>(p[7]&&p[7].links)||[];
+let V={p:null,i:0};
+function openP(k,i=0){if(typeof track=="function")track("project",String(k).replace(/^c/,""));V.p=P.find(x=>x[0]==k);V.i=i;showV();const d=$("#dlg");if(!d.open)d.showModal()}
+function showV(){const p=V.p,im=pimgs(p),n=im.length;V.i=Math.max(0,Math.min(n-1,V.i));
+  $("#vimg").src=im[V.i];$("#vimg").alt=new DOMParser().parseFromString(p[L+1],"text/html").documentElement.textContent+" "+(V.i+1);$("#vt").innerHTML=p[L+1]+" · "+(V.i+1)+"/"+n;
+  $("#vprev").disabled=V.i==0;$("#vnext").disabled=V.i==n-1;
+  $("#vlinks").innerHTML=plinks(p).map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${(l.label&&l.label[L])||T[l.kind=="store"?"store":"visit"][L]} ↗</a>`).join("");
+  if(im[V.i+1])(new Image).src=im[V.i+1]}
+const stepV=d=>{V.i+=d;showV()};
+$("#vprev").onclick=()=>stepV(-1);$("#vnext").onclick=()=>stepV(1);
+$("#dlg").addEventListener("keydown",e=>{if(e.key=="ArrowRight")stepV(L?-1:1);if(e.key=="ArrowLeft")stepV(L?1:-1)});
+{let x0=null;const v=$("#vimg");v.addEventListener("pointerdown",e=>x0=e.clientX);v.addEventListener("pointerup",e=>{if(x0!=null&&Math.abs(e.clientX-x0)>50)stepV((e.clientX<x0)!=!!L?1:-1);x0=null})}
+$("#dx").onclick=()=>$("#dlg").close(); $("#dlg").onclick=e=>{if(e.target==$("#dlg"))$("#dlg").close()};
+
+/* ضع روابط الصفحات هنا. واتساب: رقم دولي بدون + مثلا 2010XXXXXXXX */
+const SOCIAL={whatsapp:"",facebook:"",instagram:"",tiktok:""};
+const NETS=[["whatsapp",["WhatsApp","واتساب"],"#25d366"],["facebook",["Facebook","فيسبوك"],"#1877f2"],["instagram",["Instagram","إنستجرام"],"#e4405f"],["tiktok",["TikTok","تيك توك"],"#00c9c2"]];
+const ICONS={"whatsapp": "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z", "facebook": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z", "instagram": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077", "tiktok": "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"};
+function social(){
+  const link=(k,inner,cls,c)=>{let u=SOCIAL[k];if(u&&k=="whatsapp")u="https://wa.me/"+u;const n=NETS.find(x=>x[0]==k)[1][L];
+    return u?`<a class="${cls}" href="${u}" target="_blank" rel="noopener" style="--c:${c}" aria-label="${n}">${inner}</a>`
+      :`<button type="button" class="${cls}" data-soon="${n}" style="--c:${c}" aria-label="${n}">${inner}</button>`};
+  const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}"/></svg>`;
+  $("#social").innerHTML=link("whatsapp",ic("whatsapp")+`<span>${L?"واتساب":"WhatsApp"}</span>`,"wa","#25d366")
+   +`<div class="others">`+NETS.slice(1).map(([k,n,c])=>link(k,ic(k),"ico",c)).join("")+`</div><p class="soon" aria-live="polite"></p>`;
+}
+$("#social").onclick=e=>{const b=e.target.closest("[data-soon]");if(b)$("#social .soon").textContent=L?`رابط ${b.dataset.soon} هيتضاف قريبًا`:`${b.dataset.soon} link coming soon`};
+function cases(){
+  $("#filters").innerHTML=CATS.filter(([k])=>k=="all"||P.some(p=>p[6].includes(k))).map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k==filter}">${n[L]}</button>`).join("");
+  const list=P.filter(p=>filter=="all"||p[6].includes(filter)),vis=showAll||filter!="all"?list:list.slice(0,PCOUNT);
+  const ARROW='<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  $("#cases").innerHTML=vis.length?vis.map(p=>{const im=pimgs(p),cards=im.slice(0,Math.min(4,im.length)),n=cards.length,lk=plinks(p).length;
+    return `<button type="button" class="fold" data-p="${p[0]}" aria-label="${p[L+1]}"><span class="fd"><svg class="fb" viewBox="0 0 400 312" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fg${p[0]}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2aa0e6"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient></defs><path fill="url(#fg${p[0]})" d="M0 44Q0 0 44 0H128Q150 0 164 18L178 38Q188 52 210 52H356Q400 52 400 96V268Q400 312 356 312H44Q0 312 0 268Z"/></svg>${lk?`<i class="live">${T.live[L]}</i>`:""}${cards.map((u,i)=>`<i class="cd" data-i="${i}" style="background-image:url(${u});--x:${((i-(n-1)/2)*(n>3?64:80)).toFixed(1)}%;--r:${((i-(n-1)/2)*6).toFixed(1)}deg;z-index:${i+1}"></i>`).join("")}<span class="ff"><b>${p[L+1]}</b><span>${im.length} ${T.items[L]}</span><u aria-hidden="true">${ARROW}</u></span></span><small>${p[4][L]}</small><em>${p[5][L]}</em></button>`}).join(""):`<p class="empty">${T.empty[L]}</p>`;
+  if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.querySelectorAll(".fold").forEach(f=>gsap.to(f,{"--o":1,duration:1.2,ease:"power3.out",scrollTrigger:{trigger:f,start:"top 72%",end:"bottom 12%",toggleActions:"play reverse play reverse"}}));
+  $("#all").hidden=showAll&&filter=="all";
+}
+$("#filters").onclick=e=>{const k=e.target.dataset.k;if(k){filter=k;cases();animate()}};
+$("#cases").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;const c=e.target.closest(".cd");openP(b.dataset.p,c?+c.dataset.i:0)};
+$("#all").onclick=()=>{filter="all";showAll=true;cases();animate()};
+$("#frame").innerHTML=["shine-1","derwas-9","enerdose-1","lb-2","swiss-3","renee-3","hayawi-5","qainan-3","eagle-6","fastcars-2","flower-1","derwas-6"].map(k=>`<i style="background-image:url(${img(k)})"></i>`).join("");
+const STATS=[[P.length,["brands in our portfolio","براند في أعمالنا"]],[SV.length,["service areas","مجالات خدمة"]],[SV.reduce((n,s)=>n+s[2].length,0),["services","خدمة"]]];
+function render(){
+  document.documentElement.lang=L?"ar":"en";document.documentElement.dir=L?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t][L]);
+  $("#lang").textContent=L?"English":"العربية";
+  $("#h1").innerHTML=T.h1[L].split(" ").map((w,i,a)=>`<span><b class="${i>=a.length-3?"hi":""}">${w}</b></span>`).join(" ");
+  $("#words").innerHTML=T.words[L].split(" ").map(w=>`<span>${w}</span>`).join(" ");words=[...$("#words").children];
+  $("#stats").innerHTML=STATS.map(s=>`<div><b>${s[0]}</b><span>${s[1][L]}</span></div>`).join("");
+  $("#exp").innerHTML=SV.map(s=>`<article><h3>${s[0][L]}</h3><p>${s[1][L]}</p><ul>${s[2].map(x=>`<li>${x[L]}</li>`).join("")}</ul></article>`).join("");
+  $("#track").innerHTML=PR.map((w,i)=>`<div><b>0${i+1}</b><h3>${w[0][L]}</h3><p>${w[1][L]}</p></div>`).join("");
+  $("#whyg").innerHTML=WHY.map(w=>`<div><h3>${w[0][L]}</h3><p>${w[1][L]}</p></div>`).join("");
+  $("#faq").innerHTML=FAQ.map(f=>`<details><summary>${f[0][L]}</summary><p>${f[1][L]}</p></details>`).join("");
+  const m=hid=>CL.map(c=>`<span class="logo-chip" data-b="${c.b}"><img src="${c.logo}" alt="${hid?"":c.n[L]}"></span>`).join("");$("#marq").innerHTML=m(0)+m(1);
+  cases();social();extra();animate();
+}
+$("#exp").onpointermove=e=>{const c=e.target.closest("article");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")};
+const quiet=matchMedia("(prefers-reduced-motion: reduce)").matches, G=window.gsap;
+if(G){G.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true,autoRefreshEvents:'visibilitychange,DOMContentLoaded,load'})}
+let lenis=null;
+if(G&&window.Lenis&&!quiet){lenis=new Lenis({anchors:true,lerp:.075,wheelMultiplier:.85,smoothWheel:true,syncTouch:false});lenis.on("scroll",ScrollTrigger.update);G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0);$("#dlg").setAttribute("data-lenis-prevent","")}
+let ctx;
+const hsDist=()=>Math.max(0,$("#track").scrollWidth-document.documentElement.clientWidth);
+function animate(){
+  if(!G||quiet){words.forEach(w=>w.style.opacity=1);return}
+  ctx?.revert();
+  $("#hs").style.height=hsDist()+innerHeight+"px";
+  ctx=G.context(()=>{
+    G.from(".hero h1 b",{yPercent:115,duration:1,ease:"power4.out",stagger:.06});
+    G.from(".hero p,.hero .row",{y:30,opacity:0,duration:.8,delay:.5,stagger:.1});
+    document.querySelectorAll(".stats b").forEach(el=>{const o={v:0},end=+STATS[[...el.closest(".stats").querySelectorAll("b")].indexOf(el)][0];
+      G.to(o,{v:end,duration:1.8,delay:.6,ease:"power2.out",onUpdate:()=>el.textContent=Math.round(o.v)})});
+    G.fromTo("#frame",{rotationX:26,scale:.64,transformPerspective:1400},{rotationX:0,scale:1,ease:"none",scrollTrigger:{trigger:"#grow",start:"top 70%",end:"60% bottom",scrub:.6}});
+    G.from("#frame i",{y:i=>60+(i%4)*50,ease:"none",scrollTrigger:{trigger:"#grow",start:"top 90%",end:"top top",scrub:.6}});
+    G.to(words,{opacity:1,stagger:.1,ease:"none",scrollTrigger:{trigger:"#words",start:"top 85%",end:"bottom 55%",scrub:true}});
+    const lp=$("#lp"),len=lp.getTotalLength();
+    G.timeline({scrollTrigger:{trigger:"#brand",start:"top 75%",once:true}}).fromTo(lp,{strokeDasharray:len,strokeDashoffset:len,fillOpacity:0},{strokeDashoffset:0,duration:2,ease:"power1.inOut"}).to(lp,{fillOpacity:1,strokeWidth:0,duration:.7}).from(".tile small",{opacity:0,letterSpacing:"1.2em",duration:.8},"-=.4");
+    G.to("#brand .ring",{rotation:i=>i?-220:160,ease:"none",scrollTrigger:{trigger:"#who",start:"top bottom",end:"bottom top",scrub:1}});
+    G.to("#track",{x:()=>(L?1:-1)*hsDist(),ease:"none",scrollTrigger:{trigger:"#hs",start:"top top",end:"bottom bottom",scrub:.6,invalidateOnRefresh:true}});
+    G.utils.toArray("main h2").forEach(h=>G.from(h,{y:40,opacity:0,skewY:2,duration:1.1,ease:"power2.out",scrollTrigger:{trigger:h,start:"top 98%",once:true}}));
+    G.utils.toArray("#contact>*,.exp article,.cases button,.about .vm div,.why>div,#faq details,.marq").forEach((el,i)=>G.from(el,{y:36,opacity:0,duration:1.15,delay:(i%3)*.07,ease:"power2.out",clearProps:"transform,opacity",scrollTrigger:{trigger:el,start:"top 100%",once:true}}));
+    G.utils.toArray(".cases .ph i").forEach(el=>G.fromTo(el,{backgroundPositionY:"20%"},{backgroundPositionY:"80%",ease:"none",scrollTrigger:{trigger:el,start:"top bottom",end:"bottom top",scrub:true}}));
+  });
+  ScrollTrigger.refresh();
+}
+/* أزرار مغناطيسية وإمالة اللوجو */
+if(G&&!quiet&&matchMedia("(pointer:fine)").matches){
+  document.querySelectorAll(".btn").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();G.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.3})});b.addEventListener("pointerleave",()=>G.to(b,{x:0,y:0,duration:.6,ease:"elastic.out(1,.4)"}))});
+  $("#brand").onpointermove=e=>{const r=$("#brand").getBoundingClientRect();G.to("#tile",{rotationY:((e.clientX-r.left)/r.width-.5)*34,rotationX:-((e.clientY-r.top)/r.height-.5)*34,duration:.4})};
+  $("#brand").onpointerleave=()=>G.to("#tile",{rotationX:0,rotationY:0,duration:.8});
+}
+/* ===== الشبكة المتحركة ===== */
+const cv=$("#net"),cx=cv.getContext("2d"),CELL=64;
+let VW,VH,mouse={x:null,y:null},gx=0,gy=0;
+const light=()=>document.documentElement.dataset.mode=="light";
+const gl=document.createElement("div");gl.id="glows";gl.setAttribute("aria-hidden","true");cv.before(gl);
+const GL=[0,1,2,3].map(()=>{const d=document.createElement("i");gl.append(d);return d});
+let gridKey="",lastT=0;
+function buildNet(){VW=document.documentElement.clientWidth;VH=innerHeight;cv.width=VW;cv.height=VH;cx.setTransform(1,0,0,1,0,0);gridKey="";if(!gx){gx=VW*.55;gy=VH*.4}drawNet(performance.now(),16.7)}
+function glow(i,x,y,r,rgb,a){const el=GL[i],k=r+"|"+rgb+"|"+a;
+  if(el._k!==k){el._k=k;el.style.width=el.style.height=r*2+"px";el.style.background=`radial-gradient(closest-side,rgba(${rgb},${a}),rgba(${rgb},${a*.4}) 45%,rgba(${rgb},0))`}
+  el.style.transform=`translate3d(${(x-r).toFixed(1)}px,${(y-r).toFixed(1)}px,0)`}
+/* خلفية: شبكة رفيعة ونقط في التقاطعات (بتترسم بس لما تتغير) ونور ناعم ماشي ورا الماوس (divs بتتحرك بالـ GPU) */
+function drawNet(now,dt){
+  const t=quiet?0:now/1000,lt=light(),line=lt?"rgba(20,60,120,.075)":"rgba(190,215,255,.055)",dot=lt?"rgba(20,60,120,.22)":"rgba(210,230,255,.2)";
+  const tx=mouse.x??VW*(.55+.22*Math.sin(t*.35)),ty=mouse.y??VH*(.42+.18*Math.cos(t*.27)),k=quiet?1:1-Math.pow(1-.06,(dt||16.7)/16.7);
+  gx+=(tx-gx)*k;gy+=(ty-gy)*k;
+  glow(0,VW*(.82+.06*Math.sin(t*.2)),VH*(.2+.08*Math.cos(t*.23)),Math.round(VW*.45),CR.c2,lt?.14:.26);
+  glow(1,VW*(.12+.05*Math.cos(t*.17)),VH*(.85+.06*Math.sin(t*.21)),Math.round(VW*.4),CR.c1,lt?.12:.17);
+  glow(2,gx,gy,460,"40,130,235",lt?.2:.3);
+  glow(3,gx,gy,150,"120,200,255",lt?.16:.14);
+  const off=(quiet?0:Math.round(scrollY*.2))%CELL,key=off+"|"+lt+"|"+VW+"|"+VH;
+  if(key===gridKey)return;gridKey=key;
+  const ox=(VW/2)%CELL;cx.clearRect(0,0,VW,VH);cx.fillStyle=line;
+  for(let x=ox;x<VW;x+=CELL)cx.fillRect(Math.round(x),0,1,VH);
+  for(let y=-off;y<VH;y+=CELL)cx.fillRect(0,Math.round(y),VW,1);
+  cx.fillStyle=dot;
+  for(let x=ox;x<VW;x+=CELL)for(let y=-off;y<VH+CELL;y+=CELL)cx.fillRect(Math.round(x)-1,Math.round(y)-1,3,3);
+}
+function loop(now){if(!busy&&now-lastT>=32){drawNet(now,now-lastT);lastT=now}requestAnimationFrame(loop)}
+addEventListener("pointermove",e=>{if(e.pointerType=="mouse")mouse={x:e.clientX,y:e.clientY}},{passive:true});
+/* ===== داكن / فاتح بانتقال دائري من الزرار ===== */
+function setMode(m){document.documentElement.dataset.mode=m;$("#mode").textContent=m=="light"?"☾":"☀";buildNet()}
+/* حبر ينتشر من زرار الثيم: حدود عشوائية (noise) بتكبر من نقطة الزرار */
+const hash=(x,y)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v)};
+function noise(x,y){const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g),a=hash(i,j),b=hash(i+1,j),c=hash(i,j+1),d=hash(i+1,j+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+const fbm=(x,y)=>noise(x,y)*.55+noise(x*2.1,y*2.1)*.28+noise(x*4.3,y*4.3)*.17;
+function inkFrames(px,py){
+  const R=Math.hypot(Math.max(px,innerWidth-px),Math.max(py,innerHeight-py)),seed=Math.random()*40,N=420;
+  /* نصف قطر متعرج حوالين الزرار، ومعاه نقط حبر متطايرة */
+  const rad=(i,w)=>{const a=i/N*Math.PI*2,cx=Math.cos(a),cy=Math.sin(a);return 1+(fbm(cx*2.2+seed+w,cy*2.2+seed)-.5)*1.1+(fbm(cx*9+seed,cy*9+seed+w)-.5)*.42+(noise(cx*28+seed,cy*28+w)-.5)*.09};
+  const drops=[...Array(16)].map((_,k)=>({a:hash(k,seed)*6.283,d:1.2+hash(seed,k)*.5,r:.025+hash(k+3,seed)*.07}));
+  return [0,.45,1].map((t,step)=>{
+    const k=[0,.5,1][step]*R*1.75,w=step*.6;let d="";
+    for(let i=0;i<N;i++){const a=i/N*6.283,r=rad(i,w)*k;d+=(i?"L":"M")+(px+Math.cos(a)*r).toFixed(1)+" "+(py+Math.sin(a)*r).toFixed(1)}
+    d+="Z";
+    drops.forEach(q=>{const x=px+Math.cos(q.a)*q.d*k,y=py+Math.sin(q.a)*q.d*k,r=q.r*k;
+      for(let j=0;j<16;j++){const b=j/16*6.283,rr=r*(.7+hash(j,q.a)*.6);d+=(j?"L":"M")+(x+Math.cos(b)*rr).toFixed(1)+" "+(y+Math.sin(b)*rr).toFixed(1)}d+="Z"});
+    return `path("${d}")`});
+}
+let busy=false;
+$("#mode").onclick=()=>{if(busy)return;const m=light()?"dark":"light";try{localStorage.setItem("pe-mode",m)}catch{}
+  if(!document.startViewTransition||quiet){setMode(m);return}
+  busy=true;const r=$("#mode").getBoundingClientRect(),frames=inkFrames(r.left+r.width/2,r.top+r.height/2),root=document.documentElement;
+  root.classList.add("ink-run");
+  const vt=document.startViewTransition(()=>setMode(m));
+  vt.ready.then(()=>root.animate({clipPath:frames},{duration:2400,easing:"cubic-bezier(.45,0,.55,1)",fill:"both",pseudoElement:"::view-transition-new(root)"})).catch(()=>{});
+  vt.finished.finally(()=>{busy=false;root.classList.remove("ink-run")})};
+/* 3) الماوس دايرة */
+if(matchMedia("(pointer:fine)").matches){
+  const root=document.documentElement,mk=id=>{const e=document.createElement("div");e.className="cur";e.id=id;document.body.appendChild(e);return e},dot=mk("cdot"),ring=mk("cring");
+  root.classList.add("has-cur");let x=0,y=0,rx=0,ry=0;
+  const show=o=>dot.style.opacity=ring.style.opacity=o;
+  addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;show(1);dot.style.transform=`translate(${x}px,${y}px)`;
+    const field=e.target.closest("input,textarea");if(field)show(0);
+    ring.classList.toggle("big",!!e.target.closest("a,button,summary,.letters span"))},{passive:true});
+  addEventListener("pointerdown",()=>ring.classList.add("down"));addEventListener("pointerup",()=>ring.classList.remove("down"));
+  root.addEventListener("mouseleave",()=>show(0));
+  (function follow(){const k=quiet?1:.18;rx+=(x-rx)*k;ry+=(y-ry)*k;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(follow)})();
+  // النافذة المنبثقة فوق كل الصفحة، فالماوس بيتنقل جواها
+  const dlg=$("#dlg");new MutationObserver(()=>(dlg.open?dlg:document.body).append(dot,ring)).observe(dlg,{attributes:true,attributeFilter:["open"]});
+}
+let mode="dark";try{mode=localStorage.getItem("pe-mode")||"dark"}catch{}
+$("#lang").onclick=()=>{L=1-L;render();try{localStorage.setItem("pe-lang",L)}catch{}};
+try{L=localStorage.getItem("pe-lang")==1?1:0}catch{}
+
+/* ===== connection to the dashboard (CMS). Without it the site keeps the built-in content above. ===== */
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bi=o=>[esc((o&&(o.en||o.ar))||""),esc((o&&(o.ar||o.en))||"")],okUrl=u=>/^https?:\/\/[^\s"'<>]+$/i.test(u||"")?u:"",API="",SB=window.PE_SUPABASE||{},SBU=String(SB.url||"").replace(/\/$/,""),okSrc=u=>{u=String(u||"");if(/^\/(img|logos)\/[\w.-]+$/.test(u))return u;return SBU&&u.indexOf(SBU+"/storage/v1/object/public/media/")===0&&/^[\w:\/.%~+-]+$/.test(u)?u:""},raw=o=>[(o&&(o.en||o.ar))||"",(o&&(o.ar||o.en))||""];
+const CATMAP={graphic:"g",motion:"m",photography:"v",video:"v",marketing:"c",web:"w",ecommerce:"w",ai:"a"};
+const CATLBL={graphic:["Graphic design","تصميم جرافيك"],motion:["Motion graphics","موشن جرافيك"],photography:["Photography","تصوير"],video:["Video production","إنتاج فيديو"],marketing:["Marketing","تسويق"],web:["Website","موقع إلكتروني"],ecommerce:["Online store","متجر إلكتروني"],ai:["AI","ذكاء اصطناعي"]};
+const setArr=(a,v)=>{a.length=0;a.push(...v)};
+function applyCMS(d){
+  const H=d.home||{},A=d.about||{},S=d.site||{},hero=H.hero||{};
+  const tx=(k,o)=>{if(o&&(o.en||o.ar))T[k]=raw(o)};
+  // site
+  if(S.seo){const t=S.seo.title;if(t&&(t.en||t.ar))document.title=(t.en||t.ar);const m=document.querySelector('meta[name=description]');if(m&&S.seo.desc&&S.seo.desc.en)m.content=S.seo.desc.en}
+  tx("footP",S.footer);tx("rights",S.copyright);
+  if(S.whatsapp)SOCIAL.whatsapp=String(S.whatsapp).replace(/\D/g,"");
+  ["facebook","instagram","tiktok"].forEach(k=>{const u=S.socials&&okUrl(S.socials[k]);if(u)SOCIAL[k]=u});
+  if(S.favicon&&okSrc(S.favicon)){let l=document.querySelector('link[rel=icon]');if(!l){l=document.createElement("link");l.rel="icon";document.head.append(l)}l.href=okSrc(S.favicon)}
+  // home
+  tx("h1",hero.headline);tx("hp1",hero.desc1);tx("hp2",hero.desc2);tx("tag",hero.tagline);if(hero.btn1)tx("start",hero.btn1.label);if(hero.btn2)tx("b2",hero.btn2.label);
+  tx("svcH",H.servicesTitle);tx("pfH",H.portfolioTitle);tx("pfP",H.portfolioDesc);tx("cliH",H.clientsTitle);tx("cliP",H.clientsDesc);tx("faqH",H.faqTitle);
+  if(H.why){tx("whyH",H.why.title);tx("whyP",H.why.desc);if(H.why.items&&H.why.items.length)setArr(WHY,H.why.items.map(w=>[bi(w.title),bi(w.desc)]))}
+  if(H.process){tx("procH",H.process.title);if(H.process.steps&&H.process.steps.length)setArr(PR,H.process.steps.map(w=>[bi(w.title),bi(w.desc)]))}
+  if(H.banner){tx("ctK",H.banner.eyebrow);tx("ctH",H.banner.headline);tx("ctP",H.banner.desc)}
+  if(H.stats)setArr(STATS,H.stats.filter(x=>x.visible!==false&&x.value!=="").map(x=>[+String(x.value).replace(/\D/g,"")||0,bi(x.label)]));
+  // about
+  tx("aboutH",A.title);if(A.p1&&(A.p1.en||A.p1.ar)){const a=raw(A.p1),b=A.p2?raw(A.p2):["",""];T.words=[(a[0]+" "+(A.p2&&A.p2.en?b[0]:"")).trim(),(a[1]+" "+(A.p2&&A.p2.ar?b[1]:"")).trim()]}
+  if(A.vision){tx("vis",A.vision.title);tx("visP",A.vision.desc)}if(A.mission){tx("mis",A.mission.title);tx("misP",A.mission.desc)}
+  // free-text overrides from the dashboard (win over home/about fields)
+  const X=d.texts||{};Object.keys(X).forEach(k=>{if(!Object.prototype.hasOwnProperty.call(T,k))return;const o=X[k];if(o&&(o.en||o.ar)){const c=T[k];T[k]=[o.en||c[0],o.ar||c[1]]}});
+  // colours, default language and theme (a visitor's own choice always wins)
+  if(S.colors){try{localStorage.setItem("pe-colors",JSON.stringify(S.colors))}catch{}peColors(S.colors)}
+  let svL=null,svM=null;try{svL=localStorage.getItem("pe-lang");svM=localStorage.getItem("pe-mode")}catch{}
+  if(svL===null&&(S.defaultLang==="ar"||S.defaultLang==="en"))L=S.defaultLang==="ar"?1:0;
+  if(svM===null&&(S.defaultMode==="light"||S.defaultMode==="dark")&&S.defaultMode!==mode){mode=S.defaultMode;setMode(mode)}
+  T.h1=T.h1.map(esc);T.words=T.words.map(esc);
+  // services (order and selection from the dashboard)
+  let sv=d.services||[];if(H.featuredServices&&H.featuredServices.length){const o=H.featuredServices;sv=o.map(i=>sv.find(x=>x.id==i)).filter(Boolean)}
+  setArr(SV,sv.map(s=>[bi(s.name),bi(s.desc),(s.subs||[]).map(bi)]));
+  // projects: first image is the cover, links = websites / stores shown to visitors
+  let pr=d.projects||[];const fid=(H.featuredProjects&&H.featuredProjects.ids)||[];
+  if(fid.length)pr=[...fid.map(i=>pr.find(x=>x.id==i)).filter(Boolean),...pr.filter(x=>!fid.includes(x.id))];
+  PCOUNT=Math.max(1,Math.min(24,+(H.featuredProjects&&H.featuredProjects.count)||6));
+  setArr(P,pr.filter(p=>okSrc(p.cover)||(p.images||[]).some(okSrc)).map(p=>{const imgs=[p.cover,...(p.images||[])].map(okSrc).filter(Boolean),ln=(p.links||[]).filter(l=>okUrl(l.url)).map(l=>({kind:l.kind=="store"?"store":"website",url:esc(l.url),label:l.label&&(l.label.en||l.label.ar)?bi(l.label):null}));
+    if(!ln.length&&okUrl(p.url))ln.push({kind:"website",url:esc(p.url),label:null});
+    const cl=CATLBL[p.category]||["",""],cc=CATMAP[p.category]||"g";
+    return ["c"+p.id,...bi(p.title).slice(0,2).reduce((a,x)=>a.concat(x),[]).slice(0,2),imgs.length,cl.map(esc),bi(p.desc),[cc],{imgs:imgs.map(esc),links:ln}]}));
+  P.forEach(p=>{const t=[p[1],p[2]];p[1]=t[0];p[2]=t[1]});
+  if(!H.stats)setArr(STATS,[[P.length,["brands in our portfolio","براند في أعمالنا"]],[SV.length,["service areas","مجالات خدمة"]],[SV.reduce((n,s)=>n+s[2].length,0),["services","خدمة"]]]);
+  // clients ribbon
+  const cls=(d.clients||[]).filter(c=>okSrc(c.logo));if(cls.length||(d.clients&&!d.clients.length))setCL(cls);
+  // faq
+  setArr(FAQ,(d.faqs||[]).map(f=>[bi(f.q),bi(f.a)]));
+  TES=(d.testimonials||[]).map(x=>({n:esc(x.name),c:esc(x.company||""),t:bi(x.text),r:Math.max(0,Math.min(5,+x.rating||0))}));
+  VID=(d.videos||[]).filter(v=>!v.locations||!v.locations.length||v.locations.some(l=>["home","portfolio","gallery"].includes(l))).map(v=>({t:bi(v.title),file:okSrc(v.file),th:okSrc(v.thumb),yt:ytId(v.youtube),vm:vmId(v.vimeo),ext:okUrl(v.external),auto:!!v.autoplay,mute:v.muted!==false}));
+  LAY=(d.layouts||[]).filter(l=>l&&l.doc&&Array.isArray(l.doc.sections));
+  PGS=(d.pages||[]).map(p=>({s:String(p.slug||"").replace(/[^a-z0-9-]/g,""),t:bi(p.title)})).filter(p=>p.s);
+}
+function setCL(list){CL=list.map(c=>({b:(c.logo.match(/logos\/([\w-]+)\.webp$/)||[])[1]||"x",logo:esc(okSrc(c.logo)),n:bi(c.name)}))}
+const ytId=u=>{const m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/.exec(u||"");return m?m[1]:""},vmId=u=>{const m=/vimeo\.com\/(?:video\/)?(\d+)/.exec(u||"");return m?m[1]:""};
+function extra(){
+  $("#sendm").hidden=!CMS;
+  $("#tes").hidden=!TES.length;$("#tesg").innerHTML=TES.map(x=>`<div><h3>${x.n}${x.c?` · ${x.c}`:""}</h3><p><span class="stars" aria-hidden="true">${"★".repeat(x.r)}</span><br>${x.t[L]}</p></div>`).join("");
+  $("#vids").hidden=!VID.length;$("#vgrid").innerHTML=VID.map((v,i)=>`<button type="button" class="vc" data-v="${i}" aria-label="${v.t[L]}">${v.th?`<img src="${v.th}" alt="" loading="lazy">`:v.file?`<video src="${v.file}#t=0.5" muted preload="metadata"></video>`:v.yt?`<img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy">`:""}<span class="pl"></span><span class="vt">${v.t[L]}</span></button>`).join("");
+  $("#pgl").innerHTML=PGS.map(p=>`<li><a href="${API}/p/${p.s}?lang=${L?"ar":"en"}">${p.t[L]}</a></li>`).join("");
+  $("#cfs").innerHTML=`<option value="">—</option>`+SV.map(s=>`<option>${s[0][L]}</option>`).join("");
+}
+$("#vgrid").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;const v=VID[+b.dataset.v];
+  if(v.file)b.innerHTML=`<video src="${v.file}" controls autoplay playsinline ${v.mute?"muted":""}></video>`;
+  else if(v.yt)b.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?autoplay=1" allow="autoplay;encrypted-media;fullscreen" allowfullscreen title=""></iframe>`;
+  else if(v.vm)b.innerHTML=`<iframe src="https://player.vimeo.com/video/${v.vm}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen title=""></iframe>`;
+  else if(v.ext)open(v.ext,"_blank","noopener")};
+$("#sendm").onclick=()=>{$("#cmsg").textContent="";$("#cmsg").className="msg";$("#cdlg").showModal()};$("#cx").onclick=()=>$("#cdlg").close();$("#cdlg").onclick=e=>{if(e.target==$("#cdlg"))$("#cdlg").close()};
+$("#cf").onsubmit=async e=>{e.preventDefault();const f=e.target,m=$("#cmsg"),b=$("#cs");b.disabled=true;m.className="msg";m.textContent="";
+  try{const v=Object.fromEntries(new FormData(f));
+    if(!v.website){const r=await sbFetch("messages",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({name:v.name,email:v.email,phone:v.phone||null,company:v.company||null,service:v.service||null,details:v.details})});
+    if(!r.ok)throw new Error(L?"حصل خطأ، حاول تاني.":"Something went wrong, please try again.")}m.className="msg ok";m.textContent=L?"وصلتنا رسالتك، هنرد عليك قريبًا.":"Thanks! We received your message and will reply soon.";f.reset()}
+  catch(x){m.className="msg bad";m.textContent=x.message}b.disabled=false};
+/* ===== anonymous visit statistics (no cookies, no IP: a random id kept for this tab only) ===== */
+const SID=(()=>{try{let s=sessionStorage.getItem("pe-sid");if(!s){s=Math.random().toString(36).slice(2,12)+Date.now().toString(36);sessionStorage.setItem("pe-sid",s)}return s}catch{return Math.random().toString(36).slice(2,12)}})();
+function track(k,ref){if(!CMS)return;try{sbFetch("visits",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({k,ref:ref||null,lang:L?"ar":"en",sid:SID}),keepalive:true}).catch(()=>{})}catch{}}
+document.addEventListener("click",e=>{const a=e.target.closest("a[href],button");if(!a)return;const h=a.getAttribute("href")||"";let r="";
+  if(/wa\.me/.test(h))r="whatsapp";else if(/facebook\./.test(h))r="facebook";else if(/instagram\./.test(h))r="instagram";else if(/tiktok\./.test(h))r="tiktok";else if(a.closest(".vlinks"))r="project-link";else if(h==="#contact")r="start";else if(a.id==="sendm")r="contact-form";else if(/^mailto:/.test(h))r="email";else if(/^tel:/.test(h))r="phone";
+  if(r)track("click",r)},true);
+const sbFetch=(table,o={})=>fetch(SBU+"/rest/v1/"+table+(o.q||""),{method:o.method||"GET",keepalive:o.keepalive,signal:o.signal,cache:"no-store",body:o.body,headers:Object.assign({apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json"},o.headers||{})});
+/* the dashboard saves one JSON document; keep only visible items, in the order chosen there */
+function sbClean(d){const ok=x=>!x||!x.status||x.status==="published"||x.status==="visible",ord=a=>(Array.isArray(a)?a:[]).filter(ok).sort((x,y)=>(x.sort||0)-(y.sort||0));
+  ["services","projects","clients","faqs","testimonials","videos"].forEach(k=>{d[k]=ord(d[k])});return d}
+function cmsLoad(){if(!SBU||!SB.key)return Promise.resolve();const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),4000);
+  return sbFetch("site_content",{q:"?id=eq.1&select=data",signal:ctl.signal}).then(r=>r.ok?r.json():Promise.reject()).then(rows=>{if(!rows[0]||!rows[0].data)return Promise.reject();applyCMS(sbClean(rows[0].data));CMS=true}).catch(()=>{}).finally(()=>clearTimeout(to))}
+setMode(mode);cmsLoad().then(()=>{const hl=LAY.find(l=>l.isHome);if(hl){document.documentElement.classList.add("peb-home");const hs=document.createElement("div");hs.className="peb-host";document.body.prepend(hs);hs.append(PEB.page(hl.doc,{lang:L?"ar":"en",api:API}));track("view");return}render();track("view")});
+if(!quiet)requestAnimationFrame(loop);
+document.fonts.ready.then(()=>window.ScrollTrigger&&ScrollTrigger.refresh());
+let rz;addEventListener("resize",()=>{buildNet();clearTimeout(rz);rz=setTimeout(()=>{if(G&&!quiet){$("#hs").style.height=hsDist()+innerHeight+"px";ScrollTrigger.refresh()}},200)});
+
+
+(function(){
+const I=document.getElementById("intro"),g=window.gsap;let busy=false;
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function top0(){if(window.lenis)lenis.scrollTo(0,{immediate:true});else scrollTo(0,0)}
+function play(top){
+  if(busy)return;busy=true;I.classList.remove("off");document.documentElement.style.overflow="hidden";
+  const done=()=>{I.classList.add("off");document.documentElement.style.overflow="";busy=false};
+  if(!g||rm){if(top)scrollTo(0,0);done();return}
+  const tl=g.timeline({onComplete:done});build(tl,top);
+}
+document.querySelectorAll('nav .logo').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();history.replaceState(null,"",location.pathname+location.search);play(true)}));
+
+const hash=(x,y)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v)};
+function noise(x,y){const i=Math.floor(x),j=Math.floor(y),f=x-i,k=y-j,u=f*f*(3-2*f),v=k*k*(3-2*k),a=hash(i,j),b=hash(i+1,j),c=hash(i,j+1),d=hash(i+1,j+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+const fbm=(x,y)=>noise(x,y)*.55+noise(x*2.1,y*2.1)*.28+noise(x*4.3,y*4.3)*.17;
+function hole(px,py){
+  const W=innerWidth,H=innerHeight,R=Math.hypot(Math.max(px,W-px),Math.max(py,H-py)),seed=Math.random()*40,N=420;
+  const rad=(i,w)=>{const a=i/N*Math.PI*2,c=Math.cos(a),s=Math.sin(a);return 1+(fbm(c*2.2+seed+w,s*2.2+seed)-.5)*1.1+(fbm(c*9+seed,s*9+seed+w)-.5)*.42+(noise(c*28+seed,s*28+w)-.5)*.09};
+  const drops=[...Array(16)].map((_,q)=>({a:hash(q,seed)*6.283,d:1.2+hash(seed,q)*.5,r:.025+hash(q+3,seed)*.07}));
+  return [0,.5,1].map((_,step)=>{
+    const k=[0,.5,1][step]*R*1.75,w=step*.6;let d=`M0 0H${W}V${H}H0Z`;
+    for(let i=0;i<N;i++){const a=i/N*6.283,r=rad(i,w)*k;d+=(i?"L":"M")+(px+Math.cos(a)*r).toFixed(1)+" "+(py+Math.sin(a)*r).toFixed(1)}d+="Z";
+    drops.forEach(q=>{const x=px+Math.cos(q.a)*q.d*k,y=py+Math.sin(q.a)*q.d*k,r=q.r*k;
+      for(let j=0;j<16;j++){const b=j/16*6.283,rr=r*(.7+hash(j,q.a)*.6);d+=(j?"L":"M")+(x+Math.cos(b)*rr).toFixed(1)+" "+(y+Math.sin(b)*rr).toFixed(1)}d+="Z"});
+    return `path(evenodd,"${d}")`});
+}
+function inkExit(tl,top){
+  tl.add(()=>{if(top)top0();const lg=I.querySelector(".lg").getBoundingClientRect();
+    const a=I.animate({clipPath:hole(lg.left+lg.width/2,lg.top+lg.height/2)},{duration:2400,easing:"cubic-bezier(.45,0,.55,1)",fill:"forwards"});
+    a.onfinish=()=>{a.cancel()}},"+=.25").to({},{duration:2.45});
+}
+
+const cols=[...I.querySelectorAll(".ic b")];cols.forEach((c,i)=>c.style.backgroundPosition=`${i*100/(cols.length-1)}% 0`);
+function build(tl,top){
+  const m=I.querySelector("#iMark"),L=[...I.querySelectorAll(".iL")];
+  g.set(I,{opacity:1});g.set(cols,{yPercent:0});g.set(".lg",{opacity:1});
+  g.set(m,{transformOrigin:"50% 50%",scale:0,opacity:1});g.set(L,{clipPath:"inset(0 100% 0 0)"});
+  g.set("#intro .dot",{scale:0,opacity:1});
+  tl.to("#intro .dot",{scale:1,duration:.35,ease:"back.out(3)"})
+    .to("#intro .dot",{scale:0,duration:.25,ease:"power2.in"})
+    .to(m,{scale:1,duration:.6,ease:"back.out(1.8)"},"-=.1")
+    .to(L,{clipPath:"inset(0 0% 0 0)",duration:.5,stagger:.09,ease:"power2.out"},"-=.1")
+    .to({},{duration:.7});
+  inkExit(tl,top);
+}
+play(false);
+})();
+
+</script>
