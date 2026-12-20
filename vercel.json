@@ -1,0 +1,10 @@
+{
+  "functions": { "api/index.js": { "maxDuration": 60, "includeFiles": "seed/**" } },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/p/(.*)", "destination": "/api/index" },
+    { "source": "/s/(.*)", "destination": "/api/index" }
+  ],
+  "redirects": [{ "source": "/", "destination": "/admin/", "permanent": false }],
+  "crons": [{ "path": "/api/cron/backup", "schedule": "0 2 * * *" }]
+}
